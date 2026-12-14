@@ -1,0 +1,456 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import SilkWaveDecor from '../components/SilkWaveDecor.astro';
+import EnquirySection from '../components/EnquirySection.astro';
+import Footer from '../components/Footer.astro';
+import {
+  heroEditorial,
+  aboutHairCraft,
+  academyStudio,
+  courseMakeup,
+  courseNails,
+  editorialBridal,
+  editorialTools,
+} from '../data/courses';
+import trainingFloor from '../assets/placeholders/hair-makeup-training.jpg';
+import hairColorWaves from '../assets/placeholders/hair-color-waves.jpg';
+import indianBridal from '../assets/placeholders/indian-bridal-showcase.jpg';
+
+const videoCategories = ['All', 'Campus', 'Hair', 'Makeup', 'Nails'];
+
+interface ReelItem {
+  id: string;
+  category: 'Campus' | 'Hair' | 'Makeup' | 'Nails';
+  title: string;
+  summary: string;
+  poster?: ImageMetadata;
+  posterSrc?: string;
+  alt: string;
+  badgeText: string;
+}
+
+const reels: ReelItem[] = [
+  {
+    id: 'campus-community',
+    category: 'Campus',
+    title: 'Gomti Nagar Students & Faculty Batch',
+    summary: 'Campus moments celebrating practical hair, makeup, and bridal training sessions with faculty at Jawed Habib Academy, Gomti Nagar, Lucknow.',
+    posterSrc: '/images/academy/about-academy.jpg',
+    alt: 'Students and faculty at Jawed Habib Academy, Gomti Nagar, Lucknow',
+    badgeText: 'Campus · Lucknow Academy',
+  },
+  {
+    id: 'campus-director',
+    category: 'Campus',
+    title: 'Founder & Mentorship Desk',
+    summary: 'Guidance from Founder Uttendra Mishra focused on building confidence, studio discipline, and career readiness for every beauty learner.',
+    posterSrc: '/images/academy/director.jpg',
+    alt: 'Uttendra Mishra, Founder, Jawed Habib Academy at his desk',
+    badgeText: 'Campus · Leadership',
+  },
+  {
+    id: 'campus-tour',
+    category: 'Campus',
+    title: 'Gomti Nagar Studio & Training Floor',
+    summary: 'A closer look at dedicated hair stations, mirrors, and guided group demonstrations inside the training studio.',
+    poster: academyStudio,
+    alt: 'Temporary editorial placeholder poster for the academy studio tour video slot',
+    badgeText: 'Campus · Placeholder Slot',
+  },
+  {
+    id: 'training-floor',
+    category: 'Campus',
+    title: 'Hands-On Practical Floor Sessions',
+    summary: 'Interactive student practice rounds mentored step by step by academy hair and makeup educators.',
+    poster: trainingFloor,
+    alt: 'Temporary editorial placeholder poster showing Indian beauty academy students on the training floor',
+    badgeText: 'Campus · Placeholder Slot',
+  },
+  {
+    id: 'hair-craft',
+    category: 'Hair',
+    title: 'Precision Sectioning & Blow-Dry Craft',
+    summary: 'Step-by-step classroom hair sectioning, comb tension, and thermal blow-dry styling demonstrations.',
+    poster: aboutHairCraft,
+    alt: 'Temporary editorial placeholder poster showing Indian hairstylist hands shaping hair waves',
+    badgeText: 'Hair · Placeholder Slot',
+  },
+  {
+    id: 'hair-color',
+    category: 'Hair',
+    title: 'Hair Colour, Waves & Texture Finish',
+    summary: 'Dimensional colour application, glossy wave setting, and post-colour hair care training highlights.',
+    poster: hairColorWaves,
+    alt: 'Temporary editorial placeholder poster featuring warm chestnut-caramel hair color waves',
+    badgeText: 'Hair · Placeholder Slot',
+  },
+  {
+    id: 'hair-sculpting',
+    category: 'Hair',
+    title: 'Indo-Western Hair Styling Technique',
+    summary: 'Structured volume control, bridal bun architecture, and modern salon finishing techniques.',
+    poster: heroEditorial,
+    alt: 'Temporary editorial placeholder portrait featuring sculpted glossy hair styling',
+    badgeText: 'Hair · Placeholder Slot',
+  },
+  {
+    id: 'bridal-prep',
+    category: 'Makeup',
+    title: 'Contemporary Indian Bridal Look',
+    summary: 'Complete Indian bridal skin preparation, eye detailing, lip balance, and veil setting demonstration.',
+    poster: indianBridal,
+    alt: 'Temporary editorial placeholder poster of contemporary Indian bridal makeup artistry',
+    badgeText: 'Makeup · Placeholder Slot',
+  },
+  {
+    id: 'makeup-session',
+    category: 'Makeup',
+    title: 'Editorial & Complexion Artistry',
+    summary: 'Undertone matching, breathable base blending, and studio lighting makeup technique demonstrations.',
+    poster: courseMakeup,
+    alt: 'Temporary editorial placeholder poster for the makeup session video slot',
+    badgeText: 'Makeup · Placeholder Slot',
+  },
+  {
+    id: 'festive-makeup',
+    category: 'Makeup',
+    title: 'Festive Floral Bun & Makeup Harmony',
+    summary: 'Coordinating soft glam makeup tones with traditional Indian bridal hair and floral styling.',
+    poster: editorialBridal,
+    alt: 'Temporary editorial placeholder poster of festive bridal bun and glowing makeup',
+    badgeText: 'Makeup · Placeholder Slot',
+  },
+  {
+    id: 'nail-artistry',
+    category: 'Nails',
+    title: 'Nail Sculpting & Minimalist Extensions',
+    summary: 'Cuticle care, gel overlay shaping, French architecture, and clean salon nail extension workflows.',
+    poster: courseNails,
+    alt: 'Temporary editorial placeholder poster for the nail artistry video slot',
+    badgeText: 'Nails · Placeholder Slot',
+  },
+  {
+    id: 'nail-station',
+    category: 'Nails',
+    title: 'Studio Tools, Hygiene & Nail Prep Desk',
+    summary: 'Organizing sanitized beauty implements, brushes, and precision nail prep tools at the academy workstation.',
+    poster: editorialTools,
+    alt: 'Temporary editorial placeholder poster showing sanitized salon tools and brushes',
+    badgeText: 'Nails · Placeholder Slot',
+  },
+];
+
+const academyBranches = [
+  {
+    area: 'Alambagh',
+    name: 'Jawed Habib Hair & Beauty Academy',
+    address: '3rd Floor, Phoenix United Mall, Kanpur Road, Alambagh, Lucknow',
+    email: 'stylemyways@gmail.com',
+    phone: '+91-9918857367',
+    telHref: 'tel:+919918857367',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=Jawed+Habib+Hair+%26+Beauty+Academy+Phoenix+United+Mall+Kanpur+Road+Alambagh+Lucknow',
+  },
+  {
+    area: 'Indira Nagar',
+    name: 'Jawed Habib Hair Xpreso',
+    address: 'Big Bazaar Building, Bhoothnath Market, Indira Nagar, Lucknow - 226016',
+    email: 'styleurways@gmail.com',
+    phone: '+91-7007354314',
+    telHref: 'tel:+917007354314',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=Jawed+Habib+Hair+Xpreso+Bhoothnath+Market+Indira+Nagar+Lucknow+226016',
+  },
+  {
+    area: 'Gomti Nagar',
+    name: 'Habibs Hair & Beauty Academy',
+    address: '3/89, Vivek Khand, Near A1 Bakery, Mithaiwala Chauraha, Gomti Nagar, Lucknow',
+    email: 'habibgomtinagar@gmail.com',
+    phone: '+91-5224077083',
+    telHref: 'tel:+915224077083',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=Habibs+Hair+%26+Beauty+Academy+3%2F89+Vivek+Khand+Mithaiwala+Chauraha+Gomti+Nagar+Lucknow',
+  },
+];
+---
+
+<Layout
+  title="Video Gallery | Jawed Habib Academy, Lucknow"
+  description="Video showcase architecture for Jawed Habib Academy, Gomti Nagar, Lucknow — featuring Campus, Hair, Makeup, and Nails highlights."
+>
+  <Navbar />
+
+  <main id="main-content" class="bg-[#292725] text-[#F5EFE5]">
+    <PageHero
+      eyebrow="Academy Reels · Gomti Nagar, Lucknow"
+      titlePrefix="Video"
+      titleAccent="Gallery"
+      subtitle="Explore studio glimpses across Campus life, Hair styling, Makeup artistry, and Nail design at Jawed Habib Academy, Lucknow."
+      breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Videos' }]}
+    />
+
+    <!-- Filter & Active Stage + Reel Grid -->
+    <section class="py-16 md:py-24">
+      <div class="mx-auto max-w-[1500px] px-6 sm:px-10 md:px-12">
+        <div class="mb-12 flex flex-wrap gap-3 border-b border-[#D8B77A]/20 pb-8" role="group" aria-label="Filter videos">
+          {videoCategories.map((cat, idx) => (
+            <button
+              type="button"
+              data-v-filter={cat}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'v-filter-btn rounded-full border px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] transition',
+                idx === 0
+                  ? 'border-[#D8B77A] bg-[#702C3B] text-[#F5EFE5]'
+                  : 'border-[#D8C4A7]/30 bg-transparent text-[#D8C4A7] hover:border-[#D8B77A] hover:text-white',
+              ]}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <!-- Main Stage -->
+        <div class="mb-14 overflow-hidden rounded-[6px] border border-[#D8B77A]/35 bg-[#1F1D1B]">
+          <div class="relative aspect-[16/9] max-h-[540px] w-full overflow-hidden">
+            <img
+              id="vp-stage-img"
+              src={reels[0].posterSrc}
+              alt={reels[0].alt}
+              loading="eager"
+              class="h-full w-full object-cover object-top opacity-90"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#292725]/90 via-[#292725]/20 to-transparent"></div>
+            <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+              <span class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#702C3B]/95 text-[#F5EFE5] shadow-xl ring-2 ring-[#D8B77A]/70">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5 h-5 w-5" aria-hidden="true">
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+              </span>
+              <span id="vp-stage-badge" class="mt-4 rounded-full border border-[#D8B77A]/45 bg-[#292725]/90 px-4 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#D8C4A7]">
+                {reels[0].badgeText}
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 border-t border-white/10 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p id="vp-stage-cat" class="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D8B77A]">
+                {reels[0].badgeText}
+              </p>
+              <h2 id="vp-stage-title" class="mt-1 font-serif text-3xl font-normal text-white">
+                {reels[0].title}
+              </h2>
+            </div>
+            <p id="vp-stage-summary" class="max-w-md text-xs leading-relaxed text-[#D8C4A7]/85">
+              {reels[0].summary}
+            </p>
+          </div>
+        </div>
+
+        <!-- Reel Cards -->
+        <div class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {reels.map((reel) => {
+            const resolvedSrc = reel.posterSrc ?? reel.poster!.src;
+            return (
+              <button
+                type="button"
+                data-v-card
+                data-category={reel.category}
+                data-src={resolvedSrc}
+                data-alt={reel.alt}
+                data-badge={reel.badgeText}
+                data-title={reel.title}
+                data-summary={reel.summary}
+                class="group flex flex-col overflow-hidden rounded-[6px] border border-[#D8C4A7]/20 bg-[#1F1D1B] text-left transition hover:border-[#D8B77A]"
+              >
+                <div class="aspect-[16/10] w-full overflow-hidden">
+                  {reel.posterSrc ? (
+                    <img
+                      src={reel.posterSrc}
+                      alt={reel.alt}
+                      loading="lazy"
+                      class="h-full w-full object-cover object-top opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
+                    />
+                  ) : (
+                    <Image
+                      src={reel.poster!}
+                      alt={reel.alt}
+                      widths={[420, 680]}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 31vw"
+                      loading="lazy"
+                      class="h-full w-full object-cover object-top opacity-85 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
+                    />
+                  )}
+                </div>
+                <div class="flex-1 border-t border-white/10 p-5">
+                  <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D8B77A]">
+                    {reel.badgeText}
+                  </span>
+                  <span class="mt-1.5 block font-serif text-2xl font-normal text-white">
+                    {reel.title}
+                  </span>
+                  <span class="mt-2 block text-xs leading-relaxed text-[#D8C4A7]/80">
+                    {reel.summary}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Academy Branches (Campus Locations in Lucknow) -->
+    <section
+      aria-labelledby="branches-heading"
+      class="bg-silk-cream relative overflow-hidden border-t border-[#EAE0D5] py-16 text-[#292725] md:py-24"
+    >
+      <SilkWaveDecor position="bottom-left" variant="subtle" />
+
+      <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+        <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#8B0E18]">
+            Campus &amp; Centres · Lucknow
+          </p>
+          <h2
+            id="branches-heading"
+            class="mt-2 font-serif text-3xl font-semibold text-[#8B0E18] sm:text-4xl lg:text-[2.75rem]"
+          >
+            Our Academy Branches
+          </h2>
+          <p class="mt-3 text-sm text-[#292725]/75 sm:text-base">
+            Find your nearest Jawed Habib Academy in Lucknow and visit us today
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3" data-reveal>
+          {academyBranches.map((branch) => (
+            <article class="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#EAE0D5] border-t-4 border-t-[#8B0E18] bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#8B0E18]/45 hover:shadow-xl sm:p-8">
+              <div>
+                <!-- Location Pill Header -->
+                <div class="flex items-center justify-between gap-3">
+                  <span class="inline-flex items-center gap-2 rounded-full border border-[#EAE0D5] bg-[#FAF6F1] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#8B0E18]">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-3.5 w-3.5" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                    </svg>
+                    <span>{branch.area}</span>
+                  </span>
+                </div>
+
+                <!-- Branch Name & Address -->
+                <h3 class="mt-5 font-serif text-2xl font-semibold leading-snug text-[#292725] transition-colors group-hover:text-[#8B0E18]">
+                  {branch.name}
+                </h3>
+                <p class="mt-2.5 text-sm leading-[1.75] text-[#292725]/75">
+                  {branch.address}
+                </p>
+
+                <!-- Warm Ivory Contact Card -->
+                <div class="mt-6 space-y-2.5 rounded-xl border border-[#EFE6DA] bg-[#FAF6F1] p-4 text-sm">
+                  <a
+                    href={`mailto:${branch.email}`}
+                    class="flex items-center gap-3 text-[#292725]/85 transition hover:text-[#8B0E18]"
+                  >
+                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#EAE0D5] bg-white text-[#8B0E18]" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">
+                        <path d="M3 4a2 2 0 00-2 2v1.161l8.441 4.221a1.25 1.25 0 001.118 0L19 7.162V6a2 2 0 00-2-2H3z" />
+                        <path d="M19 8.839l-7.77 3.885a2.75 2.75 0 01-2.46 0L1 8.839V14a2 2 0 002 2h14a2 2 0 002-2V8.839z" />
+                      </svg>
+                    </span>
+                    <span class="truncate">{branch.email}</span>
+                  </a>
+
+                  <a
+                    href={branch.telHref}
+                    class="flex items-center gap-3 text-[#292725]/85 transition hover:text-[#8B0E18]"
+                  >
+                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#EAE0D5] bg-white text-[#8B0E18]" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">
+                        <path fill-rule="evenodd" d="M2 3.5A1.5 1.5 0 013.5 2h1.148a1.5 1.5 0 011.465 1.175l.716 3.223a1.5 1.5 0 01-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 006.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 011.767-1.052l3.223.716A1.5 1.5 0 0118 15.352V16.5a1.5 1.5 0 01-1.5 1.5H15c-1.149 0-2.263-.15-3.326-.43A13.022 13.022 0 012.43 8.326 13.019 13.019 0 012 5V3.5z" clip-rule="evenodd" />
+                      </svg>
+                    </span>
+                    <span>{branch.phone}</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Pill Action Button -->
+              <div class="mt-6">
+                <a
+                  href={branch.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex w-full items-center justify-center rounded-full bg-[#8B0E18] px-6 py-3 text-xs font-semibold tracking-wide text-white shadow-sm transition hover:bg-[#6E0912]"
+                >
+                  Get Direction
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <EnquirySection />
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const vFilters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-v-filter]'));
+  const vCards = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-v-card]'));
+  const stageImg = document.getElementById('vp-stage-img') as HTMLImageElement | null;
+  const stageBadge = document.getElementById('vp-stage-badge');
+  const stageCat = document.getElementById('vp-stage-cat');
+  const stageTitle = document.getElementById('vp-stage-title');
+  const stageSummary = document.getElementById('vp-stage-summary');
+
+  const updateStageFromCard = (card: HTMLButtonElement) => {
+    if (!stageImg || !stageCat || !stageTitle || !stageSummary) return;
+    stageImg.src = card.dataset.src ?? stageImg.src;
+    stageImg.alt = card.dataset.alt ?? stageImg.alt;
+    const badge = card.dataset.badge ?? card.dataset.category ?? '';
+    if (stageBadge) stageBadge.textContent = badge;
+    stageCat.textContent = badge;
+    stageTitle.textContent = card.dataset.title ?? '';
+    stageSummary.textContent = card.dataset.summary ?? '';
+  };
+
+  vFilters.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.vFilter ?? 'All';
+      vFilters.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('bg-[#702C3B]', active);
+        b.classList.toggle('border-[#D8B77A]', active);
+        b.classList.toggle('text-[#F5EFE5]', active);
+        b.classList.toggle('border-[#D8C4A7]/30', !active);
+        b.classList.toggle('text-[#D8C4A7]', !active);
+      });
+
+      let firstVisible: HTMLButtonElement | undefined;
+      vCards.forEach((card) => {
+        const match = selected === 'All' || card.dataset.category === selected;
+        card.classList.toggle('hidden', !match);
+        if (match && !firstVisible) firstVisible = card;
+      });
+
+      if (firstVisible) updateStageFromCard(firstVisible);
+    });
+  });
+
+  vCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      updateStageFromCard(card);
+      window.scrollTo({ top: 180, behavior: 'smooth' });
+    });
+  });
+</script>

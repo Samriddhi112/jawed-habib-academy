@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import CourseDiscovery from '../components/CourseDiscovery.astro';
+import AboutSection from '../components/AboutSection.astro';
+import HighlightsStrip from '../components/HighlightsStrip.astro';
+import DirectorMessageSection from '../components/DirectorMessageSection.astro';
+import GallerySection from '../components/GallerySection.astro';
+import BridalShowcaseSection from '../components/BridalShowcaseSection.astro';
+import TrainingShowcaseSection from '../components/TrainingShowcaseSection.astro';
+import LearningExperience from '../components/LearningExperience.astro';
+import VideoGallerySection from '../components/VideoGallerySection.astro';
+import WhyChooseSection from '../components/WhyChooseSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import EnquirySection from '../components/EnquirySection.astro';
+import Footer from '../components/Footer.astro';
+import heroLightIndian from '../assets/placeholders/hero-light-indian.jpg';
+---
+
+<Layout title="Jawed Habib Academy | Lucknow" ogImage={heroLightIndian.src}>
+  <Navbar />
+
+  <main id="main-content" class="bg-[#F7F1E9] text-[#292725]">
+    <Hero />
+    <CourseDiscovery />
+    <AboutSection />
+    <HighlightsStrip />
+    <DirectorMessageSection />
+    <GallerySection />
+    <BridalShowcaseSection />
+    <TrainingShowcaseSection />
+    <LearningExperience />
+    <VideoGallerySection />
+    <WhyChooseSection />
+    <FaqSection />
+    <EnquirySection />
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import trainingFloor from '../assets/placeholders/hair-makeup-training.jpg';
+
+const trainingTabs = [
+  {
+    id: 'hair-floor',
+    label: 'Hair Styling Training',
+    headline: 'Precision Sectioning, Cutting & Blow-Dry Craft',
+    summary:
+      'Students build steady hand control through mannequin drills, live demonstrations, and supervised styling practice at dedicated stations.',
+    steps: [
+      { num: '01', title: 'Consultation & Scalp Analysis', text: 'Evaluating natural fall, texture, and client needs before sectioning.' },
+      { num: '02', title: 'Live Faculty Demonstration', text: 'Step-by-step breakdown of angles, elevation, and comb tension.' },
+      { num: '03', title: 'Guided Hands-On Practice', text: 'Repeated station drills on mannequin heads and supervised floor turns.' },
+      { num: '04', title: 'Finishing & Tool Hygiene', text: 'Clean blow-dry polish, shear care, and station reset habits.' },
+    ],
+  },
+  {
+    id: 'makeup-floor',
+    label: 'Makeup & Skin Training',
+    headline: 'Complexion Harmony, Artistry & Studio Hygiene',
+    summary:
+      'Focused studio training covering skin prep, Indian undertone balancing, brush sanitation, and cohesive bridal to contemporary looks.',
+    steps: [
+      { num: '01', title: 'Skin Type & Tone Assessment', text: 'Recognizing warm, olive, and golden undertones for seamless base matching.' },
+      { num: '02', title: 'Technique Breakdown', text: 'Demonstrating soft sculpting, eye balance, and long-wear layering.' },
+      { num: '03', title: 'Supervised Look Execution', text: 'Practicing complete bridal and contemporary looks under feedback.' },
+      { num: '04', title: 'Kit & Brush Discipline', text: 'Maintaining clean brushes, tools, and calm client presentation.' },
+    ],
+  },
+];
+---
+
+<section
+  aria-labelledby="training-heading"
+  class="border-t border-[#EAE0D5] bg-[#F7F1E9] py-16 text-[#292725] md:py-24"
+>
+  <div class="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+    <div class="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#8B0E18]">
+          Hair &amp; Makeup Training
+        </p>
+        <h2
+          id="training-heading"
+          class="mt-3 font-serif text-3xl font-semibold text-[#8B0E18] sm:text-4xl lg:text-[2.75rem]"
+        >
+          Inside the Training Studio
+        </h2>
+      </div>
+
+      <div class="inline-flex rounded-full border border-[#E0D3C5] bg-white p-1 shadow-xs" role="tablist" aria-label="Training studio focus">
+        {trainingTabs.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-training-tab={tab.id}
+            class:list={[
+              'rounded-full px-5 py-2.5 text-xs font-semibold transition',
+              idx === 0
+                ? 'bg-[#8B0E18] text-white'
+                : 'text-[#292725] hover:text-[#8B0E18]',
+            ]}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12" data-reveal>
+      <div class="lg:col-span-6">
+        <figure class="overflow-hidden rounded-2xl border border-[#EAE0D5] bg-white shadow-sm">
+          <div class="aspect-[16/10] overflow-hidden">
+            <Image
+              src={trainingFloor}
+              alt="Temporary placeholder photograph of an Indian beauty academy instructor guiding students at styling mirrors"
+              widths={[640, 1080]}
+              sizes="(max-width: 1024px) 100vw, 48vw"
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <figcaption class="flex items-center justify-between px-5 py-3 text-[10px] uppercase tracking-[0.2em] text-[#292725]/65">
+            <span>Academy Training Floor · Placeholder Visual</span>
+            <span class="font-semibold text-[#8B0E18]">Gomti Nagar</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="lg:col-span-6">
+        {trainingTabs.map((tab, idx) => (
+          <div role="tabpanel" data-training-panel={tab.id} hidden={idx !== 0}>
+            <h3 class="font-serif text-3xl font-semibold text-[#292725]">
+              {tab.headline}
+            </h3>
+            <p class="mt-3 text-sm leading-[1.8] text-[#292725]/80">
+              {tab.summary}
+            </p>
+
+            <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {tab.steps.map((step) => (
+                <div class="rounded-xl border border-[#EAE0D5] bg-white p-5 shadow-xs transition hover:border-[#8B0E18]/50">
+                  <span class="font-serif text-xl font-bold text-[#8B0E18]">{step.num}</span>
+                  <h4 class="mt-1 font-serif text-xl font-semibold text-[#292725]">
+                    {step.title}
+                  </h4>
+                  <p class="mt-1.5 text-xs leading-relaxed text-[#292725]/75">
+                    {step.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const trTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-training-tab]'));
+  const trPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-training-panel]'));
+
+  trTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const id = tab.dataset.trainingTab;
+      trTabs.forEach((t) => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('bg-[#8B0E18]', active);
+        t.classList.toggle('text-white', active);
+        t.classList.toggle('text-[#292725]', !active);
+      });
+      trPanels.forEach((panel) => {
+        panel.hidden = panel.dataset.trainingPanel !== id;
+      });
+    });
+  });
+</script>

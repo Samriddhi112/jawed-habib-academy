@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets';
+import SilkWaveDecor from './SilkWaveDecor.astro';
+import editorialBridal from '../assets/placeholders/editorial-bridal.jpg';
+import hairEditorial from '../assets/hero-editorial.jpg';
+import makeupLook from '../assets/placeholders/course-makeup.jpg';
+import indianBridal from '../assets/placeholders/indian-bridal-showcase.jpg';
+import hairColorWaves from '../assets/placeholders/hair-color-waves.jpg';
+
+const galleryItems = [
+  {
+    title: 'Floral Bridal Updo',
+    category: 'Bridal Hair · Placeholder',
+    image: editorialBridal,
+    alt: 'Temporary editorial placeholder of Indian bridal bun with floral pearl styling',
+  },
+  {
+    title: 'Sculpted Studio Waves',
+    category: 'Hair Styling · Placeholder',
+    image: hairEditorial,
+    alt: 'Temporary editorial placeholder portrait featuring sculpted glossy hair',
+  },
+  {
+    title: 'Contemporary Bridal Look',
+    category: 'Bridal Makeup · Placeholder',
+    image: indianBridal,
+    alt: 'Temporary editorial placeholder of contemporary Indian bridal beauty in deep maroon',
+  },
+  {
+    title: 'Luminous Berry Glam',
+    category: 'Makeup Artistry · Placeholder',
+    image: makeupLook,
+    alt: 'Temporary editorial placeholder highlighting studio makeup artistry',
+  },
+  {
+    title: 'Chestnut Hair Color',
+    category: 'Hair Colour · Placeholder',
+    image: hairColorWaves,
+    alt: 'Temporary editorial placeholder showing glossy layered chestnut hair waves',
+  },
+];
+---
+
+<section
+  aria-labelledby="gallery-heading"
+  class="bg-silk-cream relative overflow-hidden py-16 text-[#292725] md:py-24"
+>
+  <SilkWaveDecor position="bottom-left" variant="subtle" />
+  <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+    <!-- Centered Header Matching Reference -->
+    <div class="mx-auto mb-10 max-w-2xl text-center" data-reveal>
+      <h2
+        id="gallery-heading"
+        class="font-serif text-3xl font-semibold text-[#8B0E18] sm:text-4xl lg:text-[2.75rem]"
+      >
+        Student Work Gallery
+      </h2>
+      <p class="mt-2.5 text-xs text-[#292725]/65">
+        Temporary editorial placeholders shown until original student portfolio photos are provided.
+      </p>
+    </div>
+
+    <!-- 5-Column Rounded Portrait Gallery Strip -->
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5" data-reveal>
+      {galleryItems.map((item) => (
+        <figure class="group overflow-hidden rounded-xl border border-[#EAE0D5] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+          <button
+            type="button"
+            data-lightbox-trigger
+            data-lightbox-src={item.image.src}
+            data-lightbox-title={item.title}
+            data-lightbox-category={item.category}
+            data-lightbox-alt={item.alt}
+            class="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B0E18]"
+          >
+            <div class="aspect-[3/4] w-full overflow-hidden">
+              <Image
+                src={item.image}
+                alt={item.alt}
+                widths={[360, 580]}
+                sizes="(max-width: 640px) 48vw, (max-width: 1024px) 32vw, 19vw"
+                loading="lazy"
+                class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+              />
+            </div>
+          </button>
+        </figure>
+      ))}
+    </div>
+
+    <div class="mt-8 text-center">
+      <a
+        href="/gallery"
+        class="inline-flex items-center justify-center rounded-full border border-[#8B0E18] bg-white px-7 py-3 text-xs font-semibold text-[#8B0E18] transition hover:bg-[#8B0E18] hover:text-white"
+      >
+        <span>View Full Gallery</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Accessible Lightbox Dialog -->
+  <dialog
+    id="gallery-lightbox"
+    aria-labelledby="lightbox-title"
+    class="m-auto max-h-[90vh] w-[92vw] max-w-3xl rounded-xl border border-[#EAE0D5] bg-[#FAF6F1] p-0 text-[#292725] shadow-2xl backdrop:bg-[#292725]/80 backdrop:backdrop-blur-xs"
+  >
+    <div class="flex items-center justify-between border-b border-[#EAE0D5] px-6 py-4">
+      <div>
+        <h3 id="lightbox-title" class="font-serif text-2xl font-semibold text-[#292725]"></h3>
+        <p id="lightbox-category" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8B0E18]"></p>
+      </div>
+      <button
+        type="button"
+        id="lightbox-close"
+        aria-label="Close image preview"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE0D5] bg-white text-sm text-[#292725] transition hover:border-[#8B0E18] hover:text-[#8B0E18]"
+      >
+        ✕
+      </button>
+    </div>
+    <div class="bg-white p-4 sm:p-6">
+      <img id="lightbox-img" src="" alt="" class="mx-auto max-h-[68vh] w-auto object-contain" />
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const lightbox = document.getElementById('gallery-lightbox') as HTMLDialogElement | null;
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxCategory = document.getElementById('lightbox-category');
+  const lightboxClose = document.getElementById('lightbox-close');
+
+  if (lightbox && lightboxImg && lightboxTitle && lightboxCategory && lightboxClose) {
+    document.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lightboxImg.src = btn.dataset.lightboxSrc ?? '';
+        lightboxImg.alt = btn.dataset.lightboxAlt ?? '';
+        lightboxTitle.textContent = btn.dataset.lightboxTitle ?? '';
+        lightboxCategory.textContent = btn.dataset.lightboxCategory ?? '';
+        lightbox.showModal();
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+  }
+</script>

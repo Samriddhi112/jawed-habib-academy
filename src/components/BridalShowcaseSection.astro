@@ -1,0 +1,232 @@
+---
+import { Image } from 'astro:assets';
+import indianBridal from '../assets/placeholders/indian-bridal-showcase.jpg';
+import makeupLook from '../assets/placeholders/course-makeup.jpg';
+import hairEditorial from '../assets/hero-editorial.jpg';
+import editorialBridal from '../assets/placeholders/editorial-bridal.jpg';
+
+const showcaseLooks = [
+  {
+    id: 'indian-bridal',
+    label: 'Indian Bridal',
+    title: 'Contemporary Indian Bridal Makeup',
+    detail:
+      'Luminous skin preparation, undertone-matched coverage, sculpted bronze & kohl eyes, and rich maroon or rose lip finishes crafted for modern Indian ceremonies.',
+    image: indianBridal,
+    alt: 'Temporary placeholder portrait of contemporary Indian bridal makeup in deep maroon organza',
+  },
+  {
+    id: 'contemporary-makeup',
+    label: 'Contemporary Makeup',
+    title: 'Indo-Western & Reception Soft Glam',
+    detail:
+      'Balanced tonal blending and breathable glow tailored for sangeet nights, cocktail receptions, and contemporary Indian fashion silhouettes.',
+    image: makeupLook,
+    alt: 'Temporary placeholder portrait of modern berry and rose editorial makeup',
+  },
+  {
+    id: 'hair-transformations',
+    label: 'Hair Transformations',
+    title: 'Sculpted Hair & Bridal Updos',
+    detail:
+      'From glossy waves to sleek low chignons and floral-pinned bridal styles engineered for hold, balance, and movement.',
+    image: hairEditorial,
+    alt: 'Temporary placeholder portrait showcasing sculpted glossy hair transformation',
+  },
+  {
+    id: 'editorial-beauty',
+    label: 'Editorial Studio',
+    title: 'Beauty & Fashion Lookbook Craft',
+    detail:
+      'Training the artistic eye to coordinate skin texture, eye structure, hair silhouette, and studio lighting into one cohesive portrait.',
+    image: editorialBridal,
+    alt: 'Temporary placeholder portrait of Indian bridal hair bun and soft rose-gold editorial styling',
+  },
+];
+---
+
+<section
+  aria-labelledby="bridal-showcase-heading"
+  class="border-t border-[#EAE0D5] bg-[#FAF6F1] py-16 text-[#292725] md:py-24"
+>
+  <div class="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+    <div class="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#8B0E18]">
+          Bridal &amp; Contemporary Showcase
+        </p>
+        <h2
+          id="bridal-showcase-heading"
+          class="mt-3 font-serif text-3xl font-semibold text-[#8B0E18] sm:text-4xl lg:text-[2.75rem]"
+        >
+          Indian Bridal &amp; Modern Beauty Artistry
+        </h2>
+      </div>
+
+      <!-- Interactive Look Tabs -->
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Beauty showcase looks">
+        {showcaseLooks.map((look, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-showcase-tab={look.id}
+            class:list={[
+              'rounded-full border px-4 py-2 text-xs font-semibold transition',
+              idx === 0
+                ? 'border-[#8B0E18] bg-[#8B0E18] text-white'
+                : 'border-[#E0D3C5] bg-white text-[#292725] hover:border-[#8B0E18] hover:text-[#8B0E18]',
+            ]}
+          >
+            {look.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 items-center gap-10 rounded-2xl border border-[#EAE0D5] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12" data-reveal>
+      <div class="lg:col-span-6">
+        {showcaseLooks.map((look, idx) => (
+          <div role="tabpanel" data-showcase-panel={look.id} hidden={idx !== 0}>
+            <span class="inline-block rounded-full bg-[#F7F1E9] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8B0E18]">
+              {look.label}
+            </span>
+            <h3 class="mt-4 font-serif text-3xl font-semibold text-[#292725]">
+              {look.title}
+            </h3>
+            <p class="mt-4 text-base leading-[1.8] text-[#292725]/80">
+              {look.detail}
+            </p>
+          </div>
+        ))}
+
+        <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="rounded-xl bg-[#FAF6F1] p-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#8B0E18]">
+              Skin &amp; Undertones
+            </p>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#292725]/80">
+              Tailored for warm, olive, and deep Indian complexions with natural luminosity.
+            </p>
+          </div>
+          <div class="rounded-xl bg-[#FAF6F1] p-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#8B0E18]">
+              Hair &amp; Drape Balance
+            </p>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#292725]/80">
+              Coordinating updo structure, floral pinning, and contemporary attire.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a
+            href="/courses/bridal-and-occasion-makeup"
+            class="inline-flex items-center justify-center rounded-full bg-[#8B0E18] px-7 py-3 text-xs font-semibold text-white transition hover:bg-[#6E0912]"
+          >
+            <span>Explore Bridal Track</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="grid grid-cols-12 items-center gap-4">
+          <figure class="col-span-7 overflow-hidden rounded-xl border border-[#EAE0D5] bg-[#F7F1E9]">
+            <div class="aspect-[3/4]">
+              <Image
+                id="showcase-main-img"
+                src={showcaseLooks[0].image}
+                alt={showcaseLooks[0].alt}
+                widths={[500, 800]}
+                sizes="(max-width: 1024px) 60vw, 30vw"
+                loading="lazy"
+                class="h-full w-full object-cover object-top"
+              />
+            </div>
+            <figcaption id="showcase-main-caption" class="bg-white px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] text-[#292725]/65">
+              {showcaseLooks[0].label} · Placeholder Visual
+            </figcaption>
+          </figure>
+
+          <div class="col-span-5 flex flex-col gap-4">
+            {showcaseLooks.slice(1, 3).map((thumb) => (
+              <button
+                type="button"
+                data-showcase-thumb={thumb.id}
+                data-img-src={thumb.image.src}
+                data-img-alt={thumb.alt}
+                data-img-label={thumb.label}
+                class="group overflow-hidden rounded-xl border border-[#EAE0D5] bg-[#F7F1E9] text-left transition hover:border-[#8B0E18]"
+              >
+                <div class="aspect-[4/3.6] overflow-hidden">
+                  <Image
+                    src={thumb.image}
+                    alt={thumb.alt}
+                    widths={[340, 540]}
+                    sizes="(max-width: 1024px) 38vw, 20vw"
+                    loading="lazy"
+                    class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <span class="block bg-white px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8B0E18]">
+                  {thumb.label}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const scTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-showcase-tab]'));
+  const scPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-showcase-panel]'));
+  const scThumbs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-showcase-thumb]'));
+  const scMainImg = document.getElementById('showcase-main-img') as HTMLImageElement | null;
+  const scMainCaption = document.getElementById('showcase-main-caption');
+
+  const activateShowcase = (id: string) => {
+    scTabs.forEach((t) => {
+      const active = t.dataset.showcaseTab === id;
+      t.setAttribute('aria-selected', String(active));
+      t.classList.toggle('bg-[#8B0E18]', active);
+      t.classList.toggle('border-[#8B0E18]', active);
+      t.classList.toggle('text-white', active);
+      t.classList.toggle('bg-white', !active);
+      t.classList.toggle('border-[#E0D3C5]', !active);
+      t.classList.toggle('text-[#292725]', !active);
+    });
+    scPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.showcasePanel !== id;
+    });
+  };
+
+  scTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const id = tab.dataset.showcaseTab;
+      if (!id) return;
+      activateShowcase(id);
+      const thumb = scThumbs.find((th) => th.dataset.showcaseThumb === id);
+      if (thumb && scMainImg && scMainCaption) {
+        scMainImg.src = thumb.dataset.imgSrc ?? scMainImg.src;
+        scMainImg.alt = thumb.dataset.imgAlt ?? scMainImg.alt;
+        scMainCaption.textContent = `${thumb.dataset.imgLabel ?? ''} · Placeholder Visual`;
+      }
+    });
+  });
+
+  scThumbs.forEach((thumb) => {
+    thumb.addEventListener('click', () => {
+      const id = thumb.dataset.showcaseThumb;
+      if (!id) return;
+      activateShowcase(id);
+      if (scMainImg && scMainCaption) {
+        scMainImg.src = thumb.dataset.imgSrc ?? scMainImg.src;
+        scMainImg.alt = thumb.dataset.imgAlt ?? scMainImg.alt;
+        scMainCaption.textContent = `${thumb.dataset.imgLabel ?? ''} · Placeholder Visual`;
+      }
+    });
+  });
+</script>

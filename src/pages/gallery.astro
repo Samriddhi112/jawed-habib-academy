@@ -1,0 +1,255 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquirySection from '../components/EnquirySection.astro';
+import Footer from '../components/Footer.astro';
+import {
+  heroEditorial,
+  aboutHairCraft,
+  academyStudio,
+  courseMakeup,
+  courseSkin,
+  courseNails,
+  editorialBridal,
+  editorialTools,
+} from '../data/courses';
+import indianBridal from '../assets/placeholders/indian-bridal-showcase.jpg';
+import trainingFloor from '../assets/placeholders/hair-makeup-training.jpg';
+
+const categories = ['All', 'Hair', 'Makeup', 'Skin', 'Nails', 'Studio'];
+
+const items = [
+  {
+    title: 'Contemporary Maroon Bridal',
+    category: 'Makeup',
+    image: indianBridal,
+    alt: 'Temporary editorial placeholder portrait of contemporary Indian bridal beauty in deep maroon organza',
+  },
+  {
+    title: 'Sculpted Indo-Western Waves',
+    category: 'Hair',
+    image: heroEditorial,
+    alt: 'Temporary editorial placeholder portrait featuring sculpted glossy hair styling',
+  },
+  {
+    title: 'Studio Wave Shaping',
+    category: 'Hair',
+    image: aboutHairCraft,
+    alt: 'Temporary editorial placeholder showing Indian hairstylist hands shaping hair waves',
+  },
+  {
+    title: 'Festive Bridal Bun & Glow',
+    category: 'Makeup',
+    image: editorialBridal,
+    alt: 'Temporary editorial placeholder of Indian bridal bun and luminous beauty makeup',
+  },
+  {
+    title: 'Burgundy & Rose Couture',
+    category: 'Makeup',
+    image: courseMakeup,
+    alt: 'Temporary editorial placeholder highlighting studio makeup artistry',
+  },
+  {
+    title: 'Serene Skin Aesthetics',
+    category: 'Skin',
+    image: courseSkin,
+    alt: 'Temporary editorial placeholder depicting skin care and calm aesthetics',
+  },
+  {
+    title: 'Maroon & Ivory Almond Finish',
+    category: 'Nails',
+    image: courseNails,
+    alt: 'Temporary editorial placeholder close-up of manicured deep maroon and ivory nails',
+  },
+  {
+    title: 'Academy Training Floor',
+    category: 'Studio',
+    image: trainingFloor,
+    alt: 'Temporary editorial placeholder of an Indian beauty academy training floor in session',
+  },
+  {
+    title: 'Precision Styling Instruments',
+    category: 'Studio',
+    image: editorialTools,
+    alt: 'Temporary editorial placeholder flat-lay of salon shears, combs, and makeup brushes',
+  },
+  {
+    title: 'Academy Studio Atmosphere',
+    category: 'Studio',
+    image: academyStudio,
+    alt: 'Temporary editorial placeholder of a sunlit beauty academy studio interior',
+  },
+];
+---
+
+<Layout
+  title="Student Work & Academy Gallery | Jawed Habib Academy, Lucknow"
+  description="Browse the visual lookbook of Jawed Habib Academy, Gomti Nagar, Lucknow across hair styling, makeup artistry, skin aesthetics, and nail design."
+>
+  <Navbar />
+
+  <main id="main-content" class="bg-[#F5EFE5] text-[#292725]">
+    <PageHero
+      eyebrow="Visual Lookbook · Gomti Nagar, Lucknow"
+      titlePrefix="Academy"
+      titleAccent="Gallery"
+      subtitle="All frames below are temporary Indian & Indo-Western editorial placeholders representing our visual aesthetic until verified student and campus photographs are supplied."
+      breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Gallery' }]}
+    />
+
+    <!-- Filter Bar & Asymmetric Lookbook Grid -->
+    <section class="bg-[#F5EFE5] py-16 md:py-24">
+      <div class="mx-auto max-w-[1500px] px-6 sm:px-10 md:px-12">
+        <div
+          class="mb-12 flex flex-wrap gap-3 border-b border-[#D8C4A7] pb-8"
+          role="group"
+          aria-label="Filter gallery by discipline"
+        >
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-gallery-filter={cat}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'gallery-filter-btn rounded-full border px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] transition',
+                idx === 0
+                  ? 'border-[#702C3B] bg-[#702C3B] text-[#F5EFE5]'
+                  : 'border-[#D8C4A7] bg-white text-[#292725] hover:border-[#702C3B] hover:text-[#702C3B]',
+              ]}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item, idx) => (
+            <figure
+              data-gallery-item
+              data-category={item.category}
+              class:list={[
+                'group overflow-hidden rounded-[6px] border border-[#D8C4A7] bg-[#292725] shadow-sm transition-colors hover:border-[#D8B77A]',
+                idx % 3 === 1 ? 'lg:translate-y-6' : '',
+              ]}
+            >
+              <button
+                type="button"
+                data-pg-lightbox
+                data-src={item.image.src}
+                data-alt={item.alt}
+                data-title={item.title}
+                data-cat={`${item.category} · Placeholder Visual`}
+                class="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#702C3B]"
+              >
+                <div class="aspect-[3/4] overflow-hidden">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    widths={[460, 760]}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 31vw"
+                    loading="lazy"
+                    class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+                <figcaption class="flex items-center justify-between border-t border-[#D8C4A7]/40 bg-white px-5 py-4 text-[#292725]">
+                  <div>
+                    <span class="block font-serif text-xl font-semibold text-[#292725]">
+                      {item.title}
+                    </span>
+                    <span class="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.2em] text-[#702C3B]">
+                      {item.category} · Placeholder
+                    </span>
+                  </div>
+                  <span class="flex h-7 w-7 items-center justify-center rounded-full border border-[#D8B77A]/50 bg-[#F5EFE5] text-xs font-semibold text-[#702C3B] transition group-hover:bg-[#702C3B] group-hover:text-[#F5EFE5]" aria-hidden="true">
+                    +
+                  </span>
+                </figcaption>
+              </button>
+            </figure>
+          ))}
+        </div>
+      </div>
+
+      <!-- Accessible Lightbox -->
+      <dialog
+        id="pg-lightbox"
+        aria-labelledby="pg-lb-title"
+        class="m-auto max-h-[90vh] w-[92vw] max-w-3xl rounded-[6px] border border-[#D8B77A] bg-[#F5EFE5] p-0 text-[#292725] shadow-2xl backdrop:bg-[#292725]/85 backdrop:backdrop-blur-xs"
+      >
+        <div class="flex items-center justify-between border-b border-[#D8C4A7] px-6 py-4">
+          <div>
+            <h2 id="pg-lb-title" class="font-serif text-2xl font-semibold"></h2>
+            <p id="pg-lb-cat" class="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#702C3B]"></p>
+          </div>
+          <button
+            type="button"
+            id="pg-lb-close"
+            aria-label="Close preview"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8C4A7] bg-white text-sm hover:border-[#702C3B] hover:text-[#702C3B]"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="bg-white p-4 sm:p-6">
+          <img id="pg-lb-img" src="" alt="" class="mx-auto max-h-[68vh] w-auto object-contain" />
+        </div>
+      </dialog>
+    </section>
+
+    <EnquirySection />
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-filter]'));
+  const galleryEls = Array.from(document.querySelectorAll<HTMLElement>('[data-gallery-item]'));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.galleryFilter ?? 'All';
+
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('bg-[#702C3B]', active);
+        b.classList.toggle('border-[#702C3B]', active);
+        b.classList.toggle('text-[#F5EFE5]', active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('border-[#D8C4A7]', !active);
+        b.classList.toggle('text-[#292725]', !active);
+      });
+
+      galleryEls.forEach((item) => {
+        const match = cat === 'All' || item.dataset.category === cat;
+        item.classList.toggle('hidden', !match);
+      });
+    });
+  });
+
+  const dialog = document.getElementById('pg-lightbox') as HTMLDialogElement | null;
+  const lbImg = document.getElementById('pg-lb-img') as HTMLImageElement | null;
+  const lbTitle = document.getElementById('pg-lb-title');
+  const lbCat = document.getElementById('pg-lb-cat');
+  const lbClose = document.getElementById('pg-lb-close');
+
+  if (dialog && lbImg && lbTitle && lbCat && lbClose) {
+    document.querySelectorAll<HTMLButtonElement>('[data-pg-lightbox]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lbImg.src = btn.dataset.src ?? '';
+        lbImg.alt = btn.dataset.alt ?? '';
+        lbTitle.textContent = btn.dataset.title ?? '';
+        lbCat.textContent = btn.dataset.cat ?? '';
+        dialog.showModal();
+      });
+    });
+
+    lbClose.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>

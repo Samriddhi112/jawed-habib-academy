@@ -1,0 +1,181 @@
+---
+import SilkWaveDecor from './SilkWaveDecor.astro';
+
+const interestOptions = [
+  'Hair Styling & Design',
+  'Makeup Artistry & Indian Bridal',
+  'Beauty & Skin Aesthetics',
+  'Nail Art & Extensions',
+  'General Academy Enquiry',
+];
+---
+
+<section
+  id="enquiry"
+  aria-labelledby="enquiry-heading"
+  class="bg-silk-ivory relative overflow-hidden border-t border-[#EAE0D5] py-16 text-[#292725] md:py-24"
+>
+  <SilkWaveDecor position="top-right" variant="subtle" />
+  <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5" data-reveal>
+        <div class="flex h-full flex-col justify-between rounded-2xl bg-[#8B0E18] p-8 text-white shadow-lg sm:p-10">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-white/80">
+              Admissions &amp; Enquiries
+            </p>
+            <h2
+              id="enquiry-heading"
+              class="mt-4 font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl"
+            >
+              Begin Your Academy Journey
+            </h2>
+            <p class="mt-4 text-sm leading-[1.8] text-white/90">
+              Interested in upcoming batches, practical studio sessions, or visiting Jawed Habib Academy in Gomti Nagar, Lucknow? Send an enquiry to connect with our team.
+            </p>
+          </div>
+
+          <dl class="mt-8 divide-y divide-white/20 border-t border-white/20 pt-3 text-sm">
+            <div class="py-4">
+              <dt class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">
+                Campus Location
+              </dt>
+              <dd class="mt-1 text-white">
+                Jawed Habib Academy — Gomti Nagar, Lucknow, Uttar Pradesh
+              </dd>
+            </div>
+            <div class="py-4">
+              <dt class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">
+                Direct Contact Details
+              </dt>
+              <dd class="mt-1 text-xs text-white/80">
+                Official phone number, email address, and street landmark pending verification before launch.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal>
+        <form
+          id="academy-enquiry-form"
+          novalidate
+          class="rounded-2xl border border-[#EAE0D5] bg-white p-6 shadow-sm sm:p-10"
+        >
+          <h3 class="font-serif text-3xl font-semibold text-[#8B0E18]">
+            Admission Enquiry Form
+          </h3>
+          <p class="mt-1.5 text-xs text-[#292725]/75">
+            Share your details and preferred course discipline.
+          </p>
+
+          <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label for="enquiry-name" class="block text-xs font-semibold text-[#292725]">
+                Full Name <span class="text-[#8B0E18]">*</span>
+              </label>
+              <input
+                id="enquiry-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Your full name"
+                class="mt-2 w-full rounded-lg border border-[#E0D3C5] bg-[#FAF6F1]/50 px-4 py-3 text-sm text-[#292725] placeholder:text-[#292725]/45 focus:border-[#8B0E18] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="enquiry-phone" class="block text-xs font-semibold text-[#292725]">
+                Phone / WhatsApp <span class="text-[#8B0E18]">*</span>
+              </label>
+              <input
+                id="enquiry-phone"
+                name="phone"
+                type="tel"
+                required
+                autocomplete="tel"
+                placeholder="Your contact number"
+                class="mt-2 w-full rounded-lg border border-[#E0D3C5] bg-[#FAF6F1]/50 px-4 py-3 text-sm text-[#292725] placeholder:text-[#292725]/45 focus:border-[#8B0E18] focus:bg-white focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <label for="enquiry-interest" class="block text-xs font-semibold text-[#292725]">
+              Course Discipline
+            </label>
+            <select
+              id="enquiry-interest"
+              name="interest"
+              class="mt-2 w-full rounded-lg border border-[#E0D3C5] bg-[#FAF6F1]/50 px-4 py-3 text-sm text-[#292725] focus:border-[#8B0E18] focus:bg-white focus:outline-none"
+            >
+              {interestOptions.map((option) => (
+                <option value={option}>{option}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="mt-5">
+            <label for="enquiry-message" class="block text-xs font-semibold text-[#292725]">
+              Message
+            </label>
+            <textarea
+              id="enquiry-message"
+              name="message"
+              rows="4"
+              placeholder="Ask about upcoming batch dates, timings, or course details..."
+              class="mt-2 w-full rounded-lg border border-[#E0D3C5] bg-[#FAF6F1]/50 px-4 py-3 text-sm text-[#292725] placeholder:text-[#292725]/45 focus:border-[#8B0E18] focus:bg-white focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center rounded-full bg-[#8B0E18] px-8 py-3.5 text-xs font-semibold text-white transition hover:bg-[#6E0912]"
+            >
+              <span>Submit Enquiry</span>
+            </button>
+            <p class="text-[11px] text-[#292725]/60">
+              Form endpoint ready for verified integration.
+            </p>
+          </div>
+
+          <p
+            id="enquiry-feedback"
+            role="status"
+            aria-live="polite"
+            class="mt-4 hidden rounded-lg border-l-4 border-[#8B0E18] bg-[#FAF6F1] px-4 py-3 text-xs leading-relaxed text-[#292725]"
+          ></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('academy-enquiry-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('enquiry-feedback');
+
+  if (form && feedback) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('enquiry-name') as HTMLInputElement | null;
+      const phoneInput = document.getElementById('enquiry-phone') as HTMLInputElement | null;
+
+      const nameVal = nameInput?.value.trim() ?? '';
+      const phoneVal = phoneInput?.value.trim() ?? '';
+
+      feedback.classList.remove('hidden');
+
+      if (!nameVal || !phoneVal) {
+        feedback.textContent = 'Please provide both your name and a contact number before submitting.';
+        return;
+      }
+
+      feedback.textContent =
+        'Thank you. Your enquiry has been captured in preview mode — connect a verified academy form handler or WhatsApp endpoint before launch.';
+      form.reset();
+    });
+  }
+</script>

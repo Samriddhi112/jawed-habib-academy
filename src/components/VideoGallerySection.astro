@@ -1,0 +1,180 @@
+---
+import { Image } from 'astro:assets';
+import trainingFloor from '../assets/placeholders/hair-makeup-training.jpg';
+import heroLightIndian from '../assets/placeholders/hero-light-indian.jpg';
+import studioPoster from '../assets/placeholders/academy-studio.jpg';
+
+const videoSlots = [
+  {
+    id: 'reel-training',
+    number: '01',
+    title: 'Training Floor & Mentorship',
+    category: 'Studio Floor · Placeholder Slot',
+    description: 'Reserved slot for Lucknow studio training highlights and faculty demonstrations.',
+    poster: trainingFloor,
+    alt: 'Temporary placeholder poster showing students practicing hair styling in the academy studio',
+  },
+  {
+    id: 'reel-bridal',
+    number: '02',
+    title: 'Bridal Hair & Floral Styling',
+    category: 'Bridal Craft · Placeholder Slot',
+    description: 'Reserved slot for Indian bridal hair pinning and finish demonstration reels.',
+    poster: heroLightIndian,
+    alt: 'Temporary placeholder poster showing Indian bridal hair styling',
+  },
+  {
+    id: 'reel-campus',
+    number: '03',
+    title: 'Gomti Nagar Studio Tour',
+    category: 'Campus Reel · Placeholder Slot',
+    description: 'Reserved slot for an official walkthrough of the Gomti Nagar academy workstations.',
+    poster: studioPoster,
+    alt: 'Temporary placeholder poster of the beauty academy studio interior',
+  },
+];
+---
+
+<section
+  aria-labelledby="videos-heading"
+  class="border-t border-[#EAE0D5] bg-white py-16 text-[#292725] md:py-24"
+>
+  <div class="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+    <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between" data-reveal>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#8B0E18]">
+          Video Showcase
+        </p>
+        <h2
+          id="videos-heading"
+          class="mt-2 font-serif text-3xl font-semibold text-[#8B0E18] sm:text-4xl lg:text-[2.75rem]"
+        >
+          Academy Reels &amp; Demonstrations
+        </h2>
+      </div>
+
+      <a
+        href="/videos"
+        class="inline-flex items-center text-xs font-semibold uppercase tracking-[0.18em] text-[#8B0E18] underline-offset-4 hover:underline"
+      >
+        <span>Open Video Gallery</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12" data-reveal>
+      <div class="lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-[#EAE0D5] bg-[#FAF6F1] shadow-sm">
+          <div class="relative aspect-[16/10] w-full overflow-hidden">
+            <Image
+              id="video-stage-poster"
+              src={videoSlots[0].poster}
+              alt={videoSlots[0].alt}
+              widths={[640, 1080]}
+              sizes="(max-width: 1024px) 100vw, 56vw"
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+            <div class="absolute inset-0 bg-[#292725]/35"></div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+              <span class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#8B0E18] text-white shadow-xl ring-4 ring-white/40">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5 h-6 w-6" aria-hidden="true">
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+              </span>
+              <span class="mt-4 rounded-full bg-white/95 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8B0E18] shadow-sm">
+                Video Placeholder · Ready for Academy Footage
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p id="video-stage-category" class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8B0E18]">
+                {videoSlots[0].category}
+              </p>
+              <h3 id="video-stage-title" class="mt-1 font-serif text-2xl font-semibold text-[#292725]">
+                {videoSlots[0].title}
+              </h3>
+            </div>
+            <p id="video-stage-desc" class="max-w-sm text-xs leading-relaxed text-[#292725]/75">
+              {videoSlots[0].description}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col justify-between gap-4 lg:col-span-5">
+        {videoSlots.map((slot, index) => (
+          <button
+            type="button"
+            data-video-slot
+            data-poster-src={slot.poster.src}
+            data-poster-alt={slot.alt}
+            data-title={slot.title}
+            data-category={slot.category}
+            data-desc={slot.description}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            class:list={[
+              'group flex w-full items-center gap-4 rounded-xl border p-4 text-left transition',
+              index === 0
+                ? 'border-[#8B0E18] bg-[#FAF6F1] shadow-sm'
+                : 'border-[#EAE0D5] bg-white hover:border-[#8B0E18]/60',
+            ]}
+          >
+            <div class="h-20 w-28 shrink-0 overflow-hidden rounded-lg bg-[#F7F1E9]">
+              <Image
+                src={slot.poster}
+                alt={slot.alt}
+                widths={[240, 360]}
+                sizes="120px"
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+
+            <div class="flex-1">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8B0E18]">
+                {slot.number} · {slot.category}
+              </span>
+              <span class="mt-1 block font-serif text-xl font-semibold text-[#292725]">
+                {slot.title}
+              </span>
+              <span class="mt-1 block text-xs text-[#292725]/70">
+                {slot.description}
+              </span>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const videoButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-video-slot]'));
+  const stagePoster = document.getElementById('video-stage-poster') as HTMLImageElement | null;
+  const stageTitle = document.getElementById('video-stage-title');
+  const stageCategory = document.getElementById('video-stage-category');
+  const stageDesc = document.getElementById('video-stage-desc');
+
+  if (videoButtons.length > 0 && stagePoster && stageTitle && stageCategory && stageDesc) {
+    videoButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        videoButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('border-[#8B0E18]', active);
+          b.classList.toggle('bg-[#FAF6F1]', active);
+          b.classList.toggle('border-[#EAE0D5]', !active);
+          b.classList.toggle('bg-white', !active);
+        });
+
+        stagePoster.src = btn.dataset.posterSrc ?? stagePoster.src;
+        stagePoster.alt = btn.dataset.posterAlt ?? stagePoster.alt;
+        stageTitle.textContent = btn.dataset.title ?? '';
+        stageCategory.textContent = btn.dataset.category ?? '';
+        stageDesc.textContent = btn.dataset.desc ?? '';
+      });
+    });
+  }
+</script>

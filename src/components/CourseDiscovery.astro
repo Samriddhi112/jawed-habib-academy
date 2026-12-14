@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import SilkWaveDecor from './SilkWaveDecor.astro';
+import aboutHairCraft from '../assets/placeholders/about-hair-craft.jpg';
+import indianBridal from '../assets/placeholders/indian-bridal-showcase.jpg';
+import courseSkin from '../assets/placeholders/course-skin.jpg';
+import hairColorWaves from '../assets/placeholders/hair-color-waves.jpg';
+
+const courseCards = [
+  {
+    title: 'Hair Styling Course',
+    href: '/courses/hair-design-and-styling',
+    image: aboutHairCraft,
+    alt: 'Temporary placeholder photograph of precision hair styling and sectioning',
+  },
+  {
+    title: 'Makeup Course',
+    href: '/courses/makeup-artistry',
+    image: indianBridal,
+    alt: 'Temporary placeholder photograph of contemporary Indian bridal makeup artistry',
+  },
+  {
+    title: 'Beauty & Skin Course',
+    href: '/courses/beauty-and-skin-aesthetics',
+    image: courseSkin,
+    alt: 'Temporary placeholder photograph of serene skin care and beauty aesthetics',
+  },
+  {
+    title: 'Hair Color & Advanced Course',
+    href: '/courses/hair-colour-and-texture',
+    image: hairColorWaves,
+    alt: 'Temporary placeholder photograph of glossy warm chestnut-caramel hair color waves',
+  },
+];
+---
+
+<section
+  id="courses"
+  aria-labelledby="courses-heading"
+  class="bg-silk-cream relative overflow-hidden py-16 text-[#292725] md:py-20"
+>
+  <SilkWaveDecor position="top-right" variant="subtle" />
+  <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+    <!-- Centered Header -->
+    <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
+      <p class="text-xs font-semibold uppercase tracking-[0.26em] text-[#8B0E18]">
+        Our Courses
+      </p>
+
+      <h2
+        id="courses-heading"
+        class="mt-3 font-serif text-3xl font-semibold text-[#8B0E18] sm:text-4xl lg:text-[2.75rem]"
+      >
+        Professional Courses in Hair, Beauty &amp; Makeup
+      </h2>
+
+      <p class="mt-3 text-sm text-[#292725]/75">
+        Choose from our focused training tracks — active batch schedules and module scope confirmed upon academy enquiry.
+      </p>
+    </div>
+
+    <!-- 4 Clean White Rounded Cards -->
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+      {courseCards.map((card) => (
+        <a
+          href={card.href}
+          class="group flex flex-col overflow-hidden rounded-xl border border-[#EAE0D5] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+        >
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[#F7F1E9]">
+            <Image
+              src={card.image}
+              alt={card.alt}
+              widths={[400, 640]}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 24vw"
+              loading="lazy"
+              class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            />
+          </div>
+
+          <div class="flex flex-1 items-center px-5 py-5">
+            <h3 class="font-serif text-xl font-semibold leading-snug text-[#292725] transition-colors group-hover:text-[#8B0E18]">
+              {card.title}
+            </h3>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-8 text-center">
+      <a
+        href="/courses"
+        class="inline-flex items-center text-xs font-semibold uppercase tracking-[0.18em] text-[#8B0E18] underline-offset-4 hover:underline"
+      >
+        <span>Explore All Tracks (Including Nail Art &amp; Bridal)</span>
+      </a>
+    </div>
+  </div>
+</section>

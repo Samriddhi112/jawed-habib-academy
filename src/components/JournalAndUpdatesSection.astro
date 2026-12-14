@@ -1,0 +1,129 @@
+---
+import { educationalArticles } from '../data/siteContent';
+---
+
+<section
+  aria-labelledby="journal-heading"
+  class="border-t border-[#D7C5B5]/70 bg-white py-20 text-[#252323] md:py-28 lg:py-32"
+>
+  <div class="mx-auto max-w-[1500px] px-6 sm:px-10 md:px-12">
+    <!-- Section Header -->
+    <div class="mb-14 flex flex-col gap-6 border-b border-[#D7C5B5] pb-10 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+      <div>
+        <div class="mb-4 flex items-center gap-4">
+          <span class="text-[11px] font-medium uppercase tracking-[0.26em] text-[#BD776D]">
+            07
+          </span>
+          <p class="text-[11px] font-medium uppercase tracking-[0.28em] text-[#641F38]">
+            Journal · Stories · Updates
+          </p>
+        </div>
+        <h2
+          id="journal-heading"
+          class="font-serif text-4xl font-normal leading-[1.05] text-[#252323] sm:text-5xl lg:text-[3.5rem]"
+        >
+          Beauty Craft Notes &amp; Academy Pulse
+        </h2>
+      </div>
+
+      <p class="max-w-md text-sm leading-relaxed text-[#252323]/75">
+        Educational reading on beauty studio discipline alongside reserved slots for upcoming Lucknow campus workshops and verified student journeys.
+      </p>
+    </div>
+
+    <!-- Educational Articles Grid (Asymmetric Editorial Columns) -->
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12" data-reveal>
+      {educationalArticles.map((article, idx) => (
+        <article
+          class:list={[
+            'flex flex-col justify-between rounded-[2px] border border-[#D7C5B5]/80 bg-[#F4EEE8]/45 p-7 transition-colors duration-300 hover:border-[#641F38]/50',
+            idx === 0 ? 'lg:col-span-5' : idx === 1 ? 'lg:col-span-4' : 'lg:col-span-3',
+          ]}
+        >
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.22em] text-[#641F38]">
+              <span>{article.tag}</span>
+              <span class="text-[#252323]/55">{article.readTime}</span>
+            </div>
+
+            <h3 class="mt-5 font-serif text-2xl font-medium leading-snug text-[#252323] sm:text-[1.7rem]">
+              {article.title}
+            </h3>
+
+            <p class="mt-4 text-sm leading-[1.8] text-[#252323]/80">
+              {article.excerpt}
+            </p>
+          </div>
+
+          <details class="group mt-6 border-t border-[#D7C5B5] pt-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-[10px] font-semibold uppercase tracking-[0.2em] text-[#641F38] transition hover:text-[#252323]">
+              <span>Read Key Takeaways</span>
+              <span class="transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <ul class="mt-4 space-y-2.5 text-xs leading-relaxed text-[#252323]/80">
+              {article.keyPoints.map((point) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#BD776D]" aria-hidden="true"></span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </article>
+      ))}
+    </div>
+
+    <!-- Reserved Editorial Slots: Events/Updates & Student Stories (No Fabricated Claims) -->
+    <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2" data-reveal>
+      <div class="rounded-[2px] border border-[#D7C5B5] bg-[#F4EEE8] p-7 sm:p-9">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#641F38]">
+            Events &amp; Workshops
+          </span>
+          <span class="border border-[#BD776D]/50 px-2.5 py-0.5 text-[9px] uppercase tracking-[0.2em] text-[#641F38]">
+            Updates Slot
+          </span>
+        </div>
+        <h3 class="mt-4 font-serif text-3xl font-normal text-[#252323]">
+          Upcoming Gomti Nagar Seminars
+        </h3>
+        <p class="mt-3 text-sm leading-[1.8] text-[#252323]/75">
+          Workshop calendars, demo days, and new batch announcements will be published here once confirmed by the Gomti Nagar academy team.
+        </p>
+        <div class="mt-6">
+          <a
+            href="/contact"
+            class="inline-flex items-center border-b border-[#641F38] pb-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#641F38] transition hover:text-[#252323]"
+          >
+            <span>Request Next Batch Update</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-[2px] border border-[#252323]/15 bg-[#252323] p-7 text-[#F4EEE8] sm:p-9">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#BD776D]">
+            Student Stories
+          </span>
+          <span class="border border-[#BD776D]/40 px-2.5 py-0.5 text-[9px] uppercase tracking-[0.2em] text-[#D7C5B5]">
+            Awaiting Verified Stories
+          </span>
+        </div>
+        <h3 class="mt-4 font-serif text-3xl font-normal text-white">
+          Learner Perspectives &amp; Craft Journeys
+        </h3>
+        <p class="mt-3 text-sm leading-[1.8] text-[#D7C5B5]/80">
+          Verified student testimonials, classroom reflections, and graduate features will appear in this showcase once approved academy stories are provided.
+        </p>
+        <div class="mt-6">
+          <a
+            href="/gallery"
+            class="inline-flex items-center border-b border-[#BD776D] pb-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F4EEE8] transition hover:text-[#BD776D]"
+          >
+            <span>Explore Lookbook Gallery</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

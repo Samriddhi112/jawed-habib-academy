@@ -1,0 +1,90 @@
+---
+import { academyInfo } from '../data/siteContent';
+
+const points = [
+  'Guided by experienced beauty & hair educators',
+  'Modern studio workstations & practical setup',
+  'Hands-on mannequin & live demonstration practice',
+  'Focused Hair, Bridal Makeup, Skin & Nail tracks',
+];
+---
+
+<section
+  aria-labelledby="about-heading"
+  class="bg-silk-ivory relative overflow-hidden py-16 text-[#292725] md:py-24"
+>
+  <!-- Subtle Watermark Monogram on Right Side (Matches Reference Style) -->
+  <img
+    src="/brand/jh-monogram.png"
+    alt=""
+    width="260"
+    height="260"
+    aria-hidden="true"
+    class="pointer-events-none absolute right-6 top-1/2 hidden w-56 -translate-y-1/2 opacity-[0.07] lg:block"
+  />
+
+  <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <!-- Left Portrait With Curved Crimson Accent Backdrop -->
+      <div class="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none" data-reveal>
+        <div class="relative overflow-hidden rounded-2xl bg-[#F7F1E9] p-4 shadow-sm">
+          <!-- Curved Crimson Ribbon Shape Behind Portrait -->
+          <div
+            class="absolute -bottom-10 -left-10 h-64 w-64 rounded-tr-[140px] bg-[#8B0E18]"
+            aria-hidden="true"
+          ></div>
+
+          <figure class="relative overflow-hidden rounded-xl border border-[#EAE0D5] bg-white">
+            <div class="aspect-[4/4.4] overflow-hidden">
+              <img
+                src="/images/academy/about-academy.jpg"
+                alt="Students and faculty at Jawed Habib Academy, Gomti Nagar, Lucknow"
+                loading="lazy"
+                class="h-full w-full object-cover object-top"
+              />
+            </div>
+            <figcaption class="bg-white px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] text-[#292725]/60">
+              Jawed Habib Academy · Gomti Nagar, Lucknow
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Right Academy Story & Checkmarks -->
+      <div class="lg:col-span-7 lg:pl-4" data-reveal>
+        <h2
+          id="about-heading"
+          class="font-serif text-3xl font-semibold text-[#8B0E18] sm:text-4xl lg:text-[2.75rem]"
+        >
+          About Jawed Habib Academy
+        </h2>
+
+        <p class="mt-4 max-w-2xl text-base leading-[1.8] text-[#292725]/85">
+          {academyInfo.verifiedTagline} At our Gomti Nagar, Lucknow campus, learners build structured foundations in hair, beauty, and makeup artistry.
+        </p>
+
+        <ul class="mt-6 space-y-3">
+          {points.map((pt) => (
+            <li class="flex items-center gap-3 text-sm font-medium text-[#292725] sm:text-base">
+              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center text-[#8B0E18]" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5">
+                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                </svg>
+              </span>
+              <span>{pt}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-8">
+          <a
+            href="/about"
+            class="inline-flex items-center justify-center rounded-full bg-[#8B0E18] px-7 py-3.5 text-xs font-semibold tracking-wide text-white shadow-sm transition hover:bg-[#6E0912]"
+          >
+            <span>Know More</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

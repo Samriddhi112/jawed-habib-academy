@@ -1,0 +1,99 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { courseTracks } from '../data/courses';
+import { academyInfo } from '../data/siteContent';
+
+const currentYear = new Date().getFullYear();
+
+const navigationLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About Academy', href: '/about' },
+  { label: 'Courses', href: '/courses' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'Video Gallery', href: '/videos' },
+  { label: 'Admission Enquiry', href: '/contact' },
+];
+---
+
+<footer class="border-t border-[#E8DDD0] bg-gradient-to-b from-[#8B0E18] to-[#6E0912] text-white">
+  <div class="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 md:px-12 lg:py-18">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <!-- Brand Column (Official Unchanged Logo) -->
+      <div class="lg:col-span-4">
+        <a href="/" class="inline-block transition-opacity hover:opacity-95">
+          <BrandLogo variant="horizontal" surface="dark" />
+        </a>
+
+        <p class="mt-5 max-w-sm text-sm leading-[1.8] text-white/85">
+          {academyInfo.verifiedTagline}
+        </p>
+
+        <div class="mt-6">
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center rounded-full bg-white px-6 py-2.5 text-xs font-semibold text-[#8B0E18] transition hover:bg-[#FAF6F1]"
+          >
+            <span>Enquire Now</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation Column -->
+      <div class="lg:col-span-2">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-white/75">
+          Quick Links
+        </h3>
+        <ul class="mt-4 space-y-2.5">
+          {navigationLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-sm text-white/90 transition-colors hover:text-white hover:underline"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Course Tracks Column -->
+      <div class="lg:col-span-3">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-white/75">
+          Courses
+        </h3>
+        <ul class="mt-4 space-y-2.5">
+          {courseTracks.map((course) => (
+            <li>
+              <a
+                href={`/courses/${course.slug}`}
+                class="text-sm text-white/90 transition-colors hover:text-white hover:underline"
+              >
+                {course.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Campus & Verified Contact Block -->
+      <div class="lg:col-span-3">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-white/75">
+          Lucknow Campus
+        </h3>
+        <p class="mt-4 text-sm leading-relaxed text-white">
+          {academyInfo.name}<br />
+          {academyInfo.locationFull}
+        </p>
+        <p class="mt-4 border-l-2 border-white/50 pl-3 text-xs leading-relaxed text-white/80">
+          {academyInfo.contactNotice}
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-white/20 pt-6 text-xs text-white/75 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {currentYear} {academyInfo.name}, {academyInfo.locationShort}.</p>
+      <p class="uppercase tracking-[0.18em]">Hair · Makeup · Beauty &amp; Skin · Nail Art</p>
+    </div>
+  </div>
+</footer>

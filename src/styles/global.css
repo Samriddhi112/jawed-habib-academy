@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Jawed Habib Academy — Warm Cream & Crimson-Maroon Palette */
+  --color-cream: #F7F1E9;
+  --color-cream-light: #FAF6F1;
+  --color-crimson: #8B0E18;
+  --color-maroon: #702C3B;
+  --color-gold: #D8B77A;
+  --color-charcoal: #292725;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7F1E9;
+    color: #292725;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #8B0E18;
+    color: #FFFFFF;
+  }
+}
+
+/* Soft Blush-Cream Editorial Ambient Surfaces (matching silk wave motif) */
+.bg-silk-cream {
+  background-color: #F7F1E9;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 92% 10%, rgba(189, 119, 109, 0.14), transparent 72%),
+    radial-gradient(ellipse 64% 52% at 8% 90%, rgba(216, 183, 122, 0.16), transparent 72%),
+    radial-gradient(ellipse 55% 45% at 50% 45%, rgba(255, 255, 255, 0.45), transparent 75%);
+}
+
+.bg-silk-ivory {
+  background-color: #FAF6F1;
+  background-image:
+    radial-gradient(ellipse 62% 52% at 88% 15%, rgba(189, 119, 109, 0.11), transparent 70%),
+    radial-gradient(ellipse 58% 50% at 10% 85%, rgba(216, 196, 167, 0.18), transparent 72%);
+}
+
+/* Scroll-reveal transitions (progressive enhancement) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

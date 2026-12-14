@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" rx="36" fill="#FFFFFF" />
+  <rect x="8" y="8" width="224" height="224" rx="28" fill="none" stroke="#8C0B0B" stroke-width="3" />
+  <!-- JH Monogram matching official brand mark -->
+  <path d="M 48 34 L 112 34 L 112 39 C 98 40, 96 44, 96 56 L 96 156 C 96 184, 72 204, 34 212 C 56 196, 68 176, 68 152 L 68 56 C 68 44, 64 40, 48 39 Z" fill="#8C0B0B" />
+  <path d="M 122 34 L 188 34 L 188 39 C 174 40, 171 44, 171 56 L 171 178 C 171 190, 174 194, 188 195 L 188 200 L 122 200 L 122 195 C 136 194, 139 190, 139 178 L 139 124 L 94 124 L 94 114 L 139 114 L 139 56 C 139 44, 136 40, 122 39 Z" fill="#8C0B0B" />
+  <!-- Flowing Crimson Hair-Wave Ribbon -->
+  <path d="M 28 118 C 52 86, 86 92, 118 106 C 146 118, 172 114, 198 92 C 194 104, 190 112, 184 118 C 194 112, 200 104, 206 94 C 196 130, 162 146, 122 130 C 86 116, 56 108, 28 118 Z" fill="#E10600" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />
+</svg>

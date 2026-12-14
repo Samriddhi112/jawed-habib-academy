@@ -1,0 +1,48 @@
+---
+import { academyFaqs } from '../data/siteContent';
+---
+
+<section
+  aria-labelledby="faq-heading"
+  class="border-t border-[#EAE0D5] bg-[#F7F1E9] py-16 text-[#292725] md:py-24"
+>
+  <div class="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-4" data-reveal>
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#8B0E18]">
+          Common Questions
+        </p>
+        <h2
+          id="faq-heading"
+          class="mt-3 font-serif text-3xl font-semibold text-[#8B0E18] sm:text-4xl"
+        >
+          Frequently Asked Questions
+        </h2>
+        <p class="mt-4 text-sm leading-[1.8] text-[#292725]/80">
+          Straightforward answers about our Lucknow campus, beauty disciplines, practical training, and admission counselling.
+        </p>
+      </div>
+
+      <div class="space-y-3 lg:col-span-8" data-reveal>
+        {academyFaqs.map((faq, idx) => (
+          <details class="group rounded-xl border border-[#EAE0D5] bg-white px-6 py-5 shadow-xs" open={idx === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left">
+              <span class="font-serif text-xl font-semibold text-[#292725] transition-colors group-hover:text-[#8B0E18] sm:text-2xl">
+                {faq.question}
+              </span>
+              <span
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F7F1E9] text-sm font-bold text-[#8B0E18] transition-transform duration-300 group-open:rotate-45 group-open:bg-[#8B0E18] group-open:text-white"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <p class="mt-3 max-w-2xl text-sm leading-[1.8] text-[#292725]/80">
+              {faq.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

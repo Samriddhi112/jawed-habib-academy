@@ -1,0 +1,42 @@
+---
+interface Props {
+  variant?: 'compact' | 'horizontal';
+  surface?: 'dark' | 'light';
+}
+
+const { variant = 'horizontal', surface = 'light' } = Astro.props;
+---
+
+{variant === 'horizontal' ? (
+  <span
+    class:list={[
+      'inline-flex items-center justify-center',
+      surface === 'dark'
+        ? 'rounded-[6px] bg-white px-4 py-2 shadow-md'
+        : '',
+    ]}
+  >
+    <img
+      src="/brand/jh-logo-horizontal.png"
+      alt="Jawed Habib Academy — Gomti Nagar, Lucknow"
+      width="210"
+      height="54"
+      class="h-11 w-auto object-contain sm:h-12 md:h-[52px]"
+    />
+  </span>
+) : (
+  <span
+    class:list={[
+      'inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[6px] p-1',
+      surface === 'dark' ? 'bg-white shadow-md' : 'bg-transparent',
+    ]}
+  >
+    <img
+      src="/brand/jh-monogram.png"
+      alt="Jawed Habib Academy JH Monogram"
+      width="48"
+      height="48"
+      class="h-full w-full object-contain"
+    />
+  </span>
+)}

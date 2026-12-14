@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquirySection from '../components/EnquirySection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Footer from '../components/Footer.astro';
+import { academyInfo } from '../data/siteContent';
+---
+
+<Layout
+  title="Contact & Admission Enquiry | Jawed Habib Academy, Lucknow"
+  description="Submit an admission enquiry for Jawed Habib Academy in Gomti Nagar, Lucknow across Hair, Makeup, Beauty & Skin, and Nail Art tracks."
+>
+  <Navbar />
+
+  <main id="main-content" class="bg-[#F5EFE5] text-[#292725]">
+    <PageHero
+      eyebrow={academyInfo.locationShort}
+      titlePrefix="Admission"
+      titleAccent="Enquiry"
+      subtitle="Connect with the Gomti Nagar academy for upcoming batch availability, course tracks, and campus counselling."
+      breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+    />
+
+    <EnquirySection />
+    <FaqSection />
+  </main>
+
+  <Footer />
+</Layout>

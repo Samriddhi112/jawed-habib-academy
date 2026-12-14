@@ -1,0 +1,58 @@
+---
+import SilkWaveDecor from './SilkWaveDecor.astro';
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  eyebrow: string;
+  titlePrefix: string;
+  titleAccent: string;
+  subtitle: string;
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const { eyebrow, titlePrefix, titleAccent, subtitle, breadcrumbs } = Astro.props;
+---
+
+<section class="bg-silk-cream relative overflow-hidden border-b border-[#EAE0D5] pb-16 pt-12 text-[#292725] md:pb-20 md:pt-16">
+  <SilkWaveDecor position="top-right" />
+
+  <div class="relative z-10 mx-auto max-w-[1500px] px-6 sm:px-10 md:px-12">
+    {breadcrumbs && breadcrumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="mb-7 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#292725]/65">
+        {breadcrumbs.map((crumb, idx) => (
+          <>
+            {crumb.href ? (
+              <a href={crumb.href} class="transition hover:text-[#8B0E18]">
+                {crumb.label}
+              </a>
+            ) : (
+              <span class="text-[#8B0E18]">{crumb.label}</span>
+            )}
+            {idx < breadcrumbs.length - 1 && <span aria-hidden="true">/</span>}
+          </>
+        ))}
+      </nav>
+    )}
+
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-3 rounded-full border border-[#EAE0D5] bg-white px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8B0E18]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#8B0E18]" aria-hidden="true"></span>
+          <span>{eyebrow}</span>
+        </div>
+
+        <h1 class="mt-5 font-serif text-5xl font-normal leading-[0.98] text-[#292725] sm:text-6xl lg:text-[4.35rem]">
+          {titlePrefix} <span class="italic text-[#8B0E18]">{titleAccent}</span>
+        </h1>
+      </div>
+
+      <p class="max-w-md text-sm leading-[1.85] text-[#292725]/80 lg:col-span-4 lg:col-start-9">
+        {subtitle}
+      </p>
+    </div>
+  </div>
+</section>
