@@ -1,11 +1,18 @@
 export const academyInfo = {
   name: 'Jawed Habib Academy',
   locationShort: 'Gomti Nagar, Lucknow',
-  locationFull: 'Gomti Nagar, Lucknow, Uttar Pradesh, India',
+  locationFull:
+    '1/33 Vijay Khand, Ujariyaon Mod, Gomti Nagar, Lucknow, Uttar Pradesh 226010',
+  address:
+    '1/33 Vijay Khand, Ujariyaon Mod, Gomti Nagar, Lucknow, Uttar Pradesh 226010',
+  phones: ['+91-9918800719', '05224077083'],
+  email: 'walkinfresh@gmail.com',
+  mapUrl:
+    'https://www.google.com/maps/search/?api=1&query=1%2F33+Vijay+Khand+Ujariyaon+Mod+Gomti+Nagar+Lucknow+Uttar+Pradesh+226010',
   verifiedTagline:
     'Discover the art of beauty, creativity and professional learning. A place where passion meets the craft of transformation.',
   contactNotice:
-    'Official phone number, email address, and street landmark are pending verification before final launch.',
+    'Visit our Gomti Nagar campus or reach us via phone and email for batch counselling and admissions.',
 };
 
 export interface EducationalArticle {
@@ -68,7 +75,7 @@ export const academyFaqs: FaqItem[] = [
   {
     question: 'Where is Jawed Habib Academy located in Lucknow?',
     answer:
-      'The academy serves learners in Gomti Nagar, Lucknow, Uttar Pradesh. Exact street landmark details and visiting hours can be confirmed via the admission enquiry form.',
+      'Jawed Habib Academy is located at 1/33 Vijay Khand, Ujariyaon Mod, Gomti Nagar, Lucknow, Uttar Pradesh 226010. You can also call +91-9918800719 or 05224077083, or submit an admission enquiry.',
   },
   {
     question: 'Which beauty education disciplines can I explore at the academy?',

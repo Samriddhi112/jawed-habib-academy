@@ -1,5 +1,6 @@
 ---
 import SilkWaveDecor from './SilkWaveDecor.astro';
+import { academyInfo } from '../data/siteContent';
 
 const interestOptions = [
   'Hair Styling & Design',
@@ -38,18 +39,27 @@ const interestOptions = [
           <dl class="mt-8 divide-y divide-white/20 border-t border-white/20 pt-3 text-sm">
             <div class="py-4">
               <dt class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">
-                Campus Location
+                Address
               </dt>
-              <dd class="mt-1 text-white">
-                Jawed Habib Academy — Gomti Nagar, Lucknow, Uttar Pradesh
+              <dd class="mt-1 leading-relaxed text-white">
+                {academyInfo.address}
               </dd>
             </div>
             <div class="py-4">
               <dt class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">
-                Direct Contact Details
+                Phone
               </dt>
-              <dd class="mt-1 text-xs text-white/80">
-                Official phone number, email address, and street landmark pending verification before launch.
+              <dd class="mt-1 text-white">
+                <a href="tel:+919918800719" class="hover:underline">+91-9918800719</a>,{' '}
+                <a href="tel:05224077083" class="hover:underline">05224077083</a>
+              </dd>
+            </div>
+            <div class="py-4">
+              <dt class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">
+                Email
+              </dt>
+              <dd class="mt-1 text-white">
+                <a href={`mailto:${academyInfo.email}`} class="hover:underline">{academyInfo.email}</a>
               </dd>
             </div>
           </dl>

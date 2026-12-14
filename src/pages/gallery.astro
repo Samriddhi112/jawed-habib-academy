@@ -5,81 +5,79 @@ import Navbar from '../components/Navbar.astro';
 import PageHero from '../components/PageHero.astro';
 import EnquirySection from '../components/EnquirySection.astro';
 import Footer from '../components/Footer.astro';
-import {
-  heroEditorial,
-  aboutHairCraft,
-  academyStudio,
-  courseMakeup,
-  courseSkin,
-  courseNails,
-  editorialBridal,
-  editorialTools,
-} from '../data/courses';
-import indianBridal from '../assets/placeholders/indian-bridal-showcase.jpg';
-import trainingFloor from '../assets/placeholders/hair-makeup-training.jpg';
+import { editorialTools } from '../data/courses';
+import hairPrecisionCut from '../assets/gallery/hair-precision-cut.jpg';
+import hairCaramelSectioning from '../assets/gallery/hair-caramel-sectioning.jpg';
+import makeupBridalSession from '../assets/gallery/makeup-bridal-session.jpg';
+import makeupEyeBlending from '../assets/gallery/makeup-eye-blending.jpg';
+import skinRadiantGlow from '../assets/gallery/skin-radiant-glow.jpg';
+import skinSpaFacial from '../assets/gallery/skin-spa-facial.jpg';
+import nailsFrenchArt from '../assets/gallery/nails-french-art.jpg';
+import nailsGelSculpting from '../assets/gallery/nails-gel-sculpting.jpg';
+import studioPracticeFloor from '../assets/gallery/studio-practice-floor.jpg';
 
 const categories = ['All', 'Hair', 'Makeup', 'Skin', 'Nails', 'Studio'];
 
 const items = [
   {
-    title: 'Contemporary Maroon Bridal',
-    category: 'Makeup',
-    image: indianBridal,
-    alt: 'Temporary editorial placeholder portrait of contemporary Indian bridal beauty in deep maroon organza',
-  },
-  {
-    title: 'Sculpted Indo-Western Waves',
-    category: 'Hair',
-    image: heroEditorial,
-    alt: 'Temporary editorial placeholder portrait featuring sculpted glossy hair styling',
-  },
-  {
-    title: 'Studio Wave Shaping',
-    category: 'Hair',
-    image: aboutHairCraft,
-    alt: 'Temporary editorial placeholder showing Indian hairstylist hands shaping hair waves',
-  },
-  {
-    title: 'Festive Bridal Bun & Glow',
-    category: 'Makeup',
-    image: editorialBridal,
-    alt: 'Temporary editorial placeholder of Indian bridal bun and luminous beauty makeup',
-  },
-  {
-    title: 'Burgundy & Rose Couture',
-    category: 'Makeup',
-    image: courseMakeup,
-    alt: 'Temporary editorial placeholder highlighting studio makeup artistry',
-  },
-  {
-    title: 'Serene Skin Aesthetics',
-    category: 'Skin',
-    image: courseSkin,
-    alt: 'Temporary editorial placeholder depicting skin care and calm aesthetics',
-  },
-  {
-    title: 'Maroon & Ivory Almond Finish',
+    title: 'Berry French & Dot Manicure',
     category: 'Nails',
-    image: courseNails,
-    alt: 'Temporary editorial placeholder close-up of manicured deep maroon and ivory nails',
+    image: nailsFrenchArt,
+    alt: 'Temporary editorial placeholder close-up of glossy berry-pink and cream French nail art with white dots',
   },
   {
-    title: 'Academy Training Floor',
+    title: 'Bridal Eye Detail Session',
+    category: 'Makeup',
+    image: makeupBridalSession,
+    alt: 'Temporary editorial placeholder of an Indian makeup artist applying bridal eye makeup in studio',
+  },
+  {
+    title: 'Precision Haircut & Shear Craft',
+    category: 'Hair',
+    image: hairPrecisionCut,
+    alt: 'Temporary editorial placeholder close-up of a hairstylist cutting sleek hair sections with salon shears',
+  },
+  {
+    title: 'Dewy Under-Eye Glow Ritual',
+    category: 'Skin',
+    image: skinRadiantGlow,
+    alt: 'Temporary editorial placeholder beauty portrait highlighting fresh dewy skincare glow',
+  },
+  {
+    title: 'Soft Bronze Glam Blending',
+    category: 'Makeup',
+    image: makeupEyeBlending,
+    alt: 'Temporary editorial placeholder close-up of studio makeup brush blending bronze eye shadow',
+  },
+  {
+    title: 'Gel Extension Brush Sculpting',
+    category: 'Nails',
+    image: nailsGelSculpting,
+    alt: 'Temporary editorial placeholder close-up of gel nail sculpting with a fine manicure brush',
+  },
+  {
+    title: 'Caramel Highlight Sectioning',
+    category: 'Hair',
+    image: hairCaramelSectioning,
+    alt: 'Temporary editorial placeholder showing honey-caramel coloured hair sectioned cleanly with a tail comb',
+  },
+  {
+    title: 'Relaxing Facial Studio Care',
+    category: 'Skin',
+    image: skinSpaFacial,
+    alt: 'Temporary editorial placeholder of a serene aesthetician performing a studio facial treatment',
+  },
+  {
+    title: 'Trainee Mirror Practice Floor',
     category: 'Studio',
-    image: trainingFloor,
-    alt: 'Temporary editorial placeholder of an Indian beauty academy training floor in session',
+    image: studioPracticeFloor,
+    alt: 'Temporary editorial placeholder of beauty academy trainees practicing hair styling at vanity mirrors',
   },
   {
     title: 'Precision Styling Instruments',
     category: 'Studio',
     image: editorialTools,
     alt: 'Temporary editorial placeholder flat-lay of salon shears, combs, and makeup brushes',
-  },
-  {
-    title: 'Academy Studio Atmosphere',
-    category: 'Studio',
-    image: academyStudio,
-    alt: 'Temporary editorial placeholder of a sunlit beauty academy studio interior',
   },
 ];
 ---
