@@ -1,0 +1,159 @@
+---
+import { Image } from 'astro:assets';
+import SilkWaveDecor from './SilkWaveDecor.astro';
+import insta1 from '../assets/instagram/insta-1.jpg';
+import insta2 from '../assets/instagram/insta-2.jpg';
+import insta3 from '../assets/instagram/insta-3.jpg';
+import insta4 from '../assets/instagram/insta-4.jpg';
+
+const instagramUrl = 'https://www.instagram.com/jhacademylko/';
+
+const instaLooks = [
+  {
+    image: insta1,
+    tag: 'Soft Berry Glam',
+    caption: 'Studio Glow & Sleek Hair',
+    alt: 'Jawed Habib Academy Lucknow student portfolio portrait featuring soft berry eye makeup and sleek straight hair',
+  },
+  {
+    image: insta2,
+    tag: 'Traditional Bridal',
+    caption: 'Classic Red Bridal Finish',
+    alt: 'Jawed Habib Academy Lucknow traditional Indian bridal look in crimson dupatta with bold red lip and gold nath',
+  },
+  {
+    image: insta3,
+    tag: 'Party & Reception',
+    caption: 'Statement Liner & Berry Lip',
+    alt: 'Jawed Habib Academy Lucknow contemporary party makeup look with winged eyeliner and magenta lip',
+  },
+  {
+    image: insta4,
+    tag: 'Royal Bridal',
+    caption: 'Bridal Lehenga & Jewellery Styling',
+    alt: 'Jawed Habib Academy Lucknow royal Indian bridal look in red embroidered lehenga with maang tikka and kundan necklace',
+  },
+];
+---
+
+<section
+  id="instagram"
+  aria-labelledby="instagram-heading"
+  class="relative overflow-hidden border-t border-[#EAE0D5] bg-white py-16 text-[#292725] md:py-24"
+>
+  <SilkWaveDecor position="top-right" variant="subtle" />
+
+  <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+    <!-- Editorial Split Header -->
+    <div
+      class="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+      data-reveal
+    >
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-2 rounded-full border border-[#8B0E18]/20 bg-[#FAF6F1] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8B0E18]">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            class="h-3.5 w-3.5"
+            aria-hidden="true"
+          >
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>@jhacademylko</span>
+        </span>
+
+        <h2
+          id="instagram-heading"
+          class="mt-4 font-serif text-3xl font-semibold leading-tight text-[#8B0E18] sm:text-4xl lg:text-[2.75rem]"
+        >
+          Let’s Connect on Instagram
+        </h2>
+        <p class="mt-3 text-sm leading-[1.8] text-[#292725]/75 sm:text-base">
+          Discover our latest bridal transformations, makeup artistry, and behind-the-scenes studio moments on Instagram.
+        </p>
+      </div>
+
+      <div class="shrink-0">
+        <a
+          href={instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 rounded-full bg-[#8B0E18] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-sm transition hover:bg-[#6E0912]"
+        >
+          <span>Follow @jhacademylko</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Staggered 4-Card Editorial Portrait Grid -->
+    <div
+      class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 lg:pb-6"
+      data-reveal
+    >
+      {instaLooks.map((item, idx) => (
+        <a
+          href={instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${item.caption} — View on Jawed Habib Academy Instagram`}
+          class:list={[
+            'group relative block overflow-hidden rounded-2xl border border-[#EAE0D5] bg-[#FAF6F1] p-2.5 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#8B0E18]/35 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B0E18]',
+            idx % 2 === 1 ? 'lg:translate-y-6' : '',
+          ]}
+        >
+          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#292725]">
+            <Image
+              src={item.image}
+              alt={item.alt}
+              widths={[320, 490]}
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 23vw"
+              loading="lazy"
+              class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+
+            <!-- Warm Gradient Scrim -->
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#292725]/85 via-[#292725]/15 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Top-Right Instagram Pill Icon -->
+            <span
+              class="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-white/90 text-[#8B0E18] shadow-md backdrop-blur-xs transition-all duration-300 group-hover:scale-110 group-hover:bg-[#8B0E18] group-hover:text-white"
+              aria-hidden="true"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="h-4 w-4"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <circle cx="12" cy="12" r="4.2" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+
+            <!-- Bottom Editorial Caption Overlay -->
+            <div class="absolute inset-x-0 bottom-0 p-4 text-white">
+              <span class="inline-block rounded-full border border-[#D8B77A]/60 bg-[#8B0E18]/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FAF6F1]">
+                {item.tag}
+              </span>
+              <p class="mt-2 font-serif text-lg font-medium leading-snug text-white">
+                {item.caption}
+              </p>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
