@@ -1,0 +1,138 @@
+---
+interface Props {
+  placement?: 'section' | 'hero' | 'card';
+  density?: 'standard' | 'subtle';
+}
+
+const { placement = 'section', density = 'standard' } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8);
+const goldStrokeId = `botanical-gold-${uid}`;
+const goldRibbonId = `botanical-ribbon-${uid}`;
+const leafOpacity = density === 'subtle' ? 'opacity-40 sm:opacity-50' : 'opacity-55 sm:opacity-65';
+---
+
+{placement === 'card' ? (
+  <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit] select-none" aria-hidden="true">
+    <!-- Subtle Inner Gold Frame Border -->
+    <div class="absolute inset-2.5 rounded-[inherit] border border-[#D8B77A]/35"></div>
+
+    <!-- Top-Right Corner Botanical Leaf Sprig -->
+    <svg
+      viewBox="0 0 180 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="absolute right-0 top-0 h-20 w-28 opacity-55 sm:h-24 sm:w-36"
+    >
+      <path d="M174 8C144 26 118 42 74 44" stroke="#D8B77A" stroke-opacity="0.7" stroke-width="1" stroke-linecap="round" />
+      <path d="M148 22C142 10 132 5 122 8C128 19 138 24 148 22Z" fill="#D8B77A" fill-opacity="0.16" stroke="#D8B77A" stroke-opacity="0.65" stroke-width="0.9" />
+      <path d="M126 34C120 21 109 16 99 19C105 31 116 36 126 34Z" fill="#D8B77A" fill-opacity="0.14" stroke="#D8B77A" stroke-opacity="0.6" stroke-width="0.9" />
+      <path d="M138 28C149 36 154 47 148 56C137 49 133 38 138 28Z" fill="#D8B77A" fill-opacity="0.14" stroke="#D8B77A" stroke-opacity="0.58" stroke-width="0.9" />
+      <path d="M104 41C96 31 85 28 76 33C84 42 95 45 104 41Z" fill="#D8B77A" fill-opacity="0.12" stroke="#D8B77A" stroke-opacity="0.55" stroke-width="0.85" />
+    </svg>
+
+    <!-- Bottom-Left Corner Botanical Leaf Sprig -->
+    <svg
+      viewBox="0 0 180 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="absolute bottom-0 left-0 h-20 w-28 opacity-55 sm:h-24 sm:w-36"
+    >
+      <path d="M6 112C36 94 62 78 106 76" stroke="#D8B77A" stroke-opacity="0.7" stroke-width="1" stroke-linecap="round" />
+      <path d="M32 98C38 110 48 115 58 112C52 101 42 96 32 98Z" fill="#D8B77A" fill-opacity="0.16" stroke="#D8B77A" stroke-opacity="0.65" stroke-width="0.9" />
+      <path d="M54 86C60 99 71 104 81 101C75 89 64 84 54 86Z" fill="#D8B77A" fill-opacity="0.14" stroke="#D8B77A" stroke-opacity="0.6" stroke-width="0.9" />
+      <path d="M42 92C31 84 26 73 32 64C43 71 47 82 42 92Z" fill="#D8B77A" fill-opacity="0.14" stroke="#D8B77A" stroke-opacity="0.58" stroke-width="0.9" />
+      <path d="M76 79C84 89 95 92 104 87C96 78 85 75 76 79Z" fill="#D8B77A" fill-opacity="0.12" stroke="#D8B77A" stroke-opacity="0.55" stroke-width="0.85" />
+    </svg>
+  </div>
+) : (
+  <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none" aria-hidden="true">
+    <svg class="hidden" width="0" height="0">
+      <defs>
+        <linearGradient id={goldStrokeId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E7CCA0" stop-opacity="0.85" />
+          <stop offset="55%" stop-color="#D8B77A" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#B9924F" stop-opacity="0.4" />
+        </linearGradient>
+        <linearGradient id={goldRibbonId} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#D8B77A" stop-opacity="0.08" />
+          <stop offset="35%" stop-color="#D8B77A" stop-opacity="0.55" />
+          <stop offset="70%" stop-color="#E8CFA4" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#D8B77A" stop-opacity="0.08" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Sweeping Top Champagne-Gold Curve Line Art -->
+    <svg
+      viewBox="0 0 1440 140"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="none"
+      class="absolute inset-x-0 top-0 h-20 w-full opacity-75 sm:h-28"
+    >
+      <path
+        d="M-20 42C240 112 460 12 760 54C1020 90 1240 28 1460 64"
+        stroke={`url(#${goldRibbonId})`}
+        stroke-width="1.25"
+      />
+      <path
+        d="M120 18C380 86 640 8 920 48C1140 78 1310 38 1450 20"
+        stroke={`url(#${goldRibbonId})`}
+        stroke-width="0.75"
+        stroke-opacity="0.65"
+      />
+    </svg>
+
+    <!-- Top-Left Delicate Golden Botanical Leaf Stem -->
+    <svg
+      viewBox="0 0 260 220"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class:list={['absolute left-0 top-0 h-28 w-32 sm:h-40 sm:w-48 lg:h-48 lg:w-56', leafOpacity]}
+    >
+      <path d="M-8 6C52 38 96 72 154 88" stroke={`url(#${goldStrokeId})`} stroke-width="1.1" stroke-linecap="round" />
+      <path d="M32 28C42 12 58 6 70 12C58 28 43 32 32 28Z" fill="#D8B77A" fill-opacity="0.14" stroke="#D8B77A" stroke-opacity="0.72" stroke-width="0.95" />
+      <path d="M36 28C48 18 59 14 67 13" stroke="#D8B77A" stroke-opacity="0.45" stroke-width="0.7" />
+      <path d="M68 48C78 30 96 24 110 30C98 48 80 54 68 48Z" fill="#D8B77A" fill-opacity="0.12" stroke="#D8B77A" stroke-opacity="0.68" stroke-width="0.95" />
+      <path d="M72 48C86 38 98 33 107 31" stroke="#D8B77A" stroke-opacity="0.4" stroke-width="0.7" />
+      <path d="M52 40C44 58 28 70 16 66C24 48 40 38 52 40Z" fill="#D8B77A" fill-opacity="0.12" stroke="#D8B77A" stroke-opacity="0.65" stroke-width="0.95" />
+      <path d="M92 64C86 84 72 96 58 92C66 74 80 62 92 64Z" fill="#D8B77A" fill-opacity="0.12" stroke="#D8B77A" stroke-opacity="0.62" stroke-width="0.9" />
+      <path d="M112 72C122 56 138 52 150 58C138 74 122 78 112 72Z" fill="#D8B77A" fill-opacity="0.1" stroke="#D8B77A" stroke-opacity="0.58" stroke-width="0.9" />
+      <path d="M132 82C142 96 140 112 128 118C122 104 124 90 132 82Z" fill="#D8B77A" fill-opacity="0.1" stroke="#D8B77A" stroke-opacity="0.52" stroke-width="0.85" />
+    </svg>
+
+    <!-- Bottom-Right Delicate Golden Botanical Leaf Stem -->
+    <svg
+      viewBox="0 0 260 220"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class:list={['absolute bottom-0 right-0 h-28 w-32 sm:h-40 sm:w-48 lg:h-48 lg:w-56', leafOpacity]}
+    >
+      <path d="M268 214C208 182 164 148 106 132" stroke={`url(#${goldStrokeId})`} stroke-width="1.1" stroke-linecap="round" />
+      <path d="M228 192C218 208 202 214 190 208C202 192 217 188 228 192Z" fill="#D8B77A" fill-opacity="0.14" stroke="#D8B77A" stroke-opacity="0.72" stroke-width="0.95" />
+      <path d="M224 192C212 202 201 206 193 207" stroke="#D8B77A" stroke-opacity="0.45" stroke-width="0.7" />
+      <path d="M192 172C182 190 164 196 150 190C162 172 180 166 192 172Z" fill="#D8B77A" fill-opacity="0.12" stroke="#D8B77A" stroke-opacity="0.68" stroke-width="0.95" />
+      <path d="M188 172C174 182 162 187 153 189" stroke="#D8B77A" stroke-opacity="0.4" stroke-width="0.7" />
+      <path d="M208 180C216 162 232 150 244 154C236 172 220 182 208 180Z" fill="#D8B77A" fill-opacity="0.12" stroke="#D8B77A" stroke-opacity="0.65" stroke-width="0.95" />
+      <path d="M168 156C174 136 188 124 202 128C194 146 180 158 168 156Z" fill="#D8B77A" fill-opacity="0.12" stroke="#D8B77A" stroke-opacity="0.62" stroke-width="0.9" />
+      <path d="M148 148C138 164 122 168 110 162C122 146 138 142 148 148Z" fill="#D8B77A" fill-opacity="0.1" stroke="#D8B77A" stroke-opacity="0.58" stroke-width="0.9" />
+      <path d="M128 138C118 124 120 108 132 102C138 116 136 130 128 138Z" fill="#D8B77A" fill-opacity="0.1" stroke="#D8B77A" stroke-opacity="0.52" stroke-width="0.85" />
+    </svg>
+
+    {placement === 'hero' && (
+      <svg
+        viewBox="0 0 1440 110"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+        class="absolute inset-x-0 bottom-0 h-16 w-full opacity-70 sm:h-24"
+      >
+        <path
+          d="M-20 74C280 20 560 96 860 52C1120 14 1300 66 1460 32"
+          stroke={`url(#${goldRibbonId})`}
+          stroke-width="1.2"
+        />
+      </svg>
+    )}
+  </div>
+)}

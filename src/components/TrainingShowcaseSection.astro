@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import BotanicalGoldDecor from './BotanicalGoldDecor.astro';
 import trainingFloor from '../assets/placeholders/hair-makeup-training.jpg';
 
 const trainingTabs = [
@@ -34,9 +35,10 @@ const trainingTabs = [
 
 <section
   aria-labelledby="training-heading"
-  class="border-t border-[#EAE0D5] bg-[#F7F1E9] py-16 text-[#292725] md:py-24"
+  class="bg-silk-cream relative overflow-hidden border-t border-[#D8B77A]/35 py-16 text-[#292725] md:py-24"
 >
-  <div class="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+  <BotanicalGoldDecor placement="section" density="subtle" />
+  <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
     <div class="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
       <div>
         <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#8B0E18]">

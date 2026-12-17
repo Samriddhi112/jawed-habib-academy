@@ -1,37 +1,31 @@
 ---
 import { Image } from 'astro:assets';
 import SilkWaveDecor from './SilkWaveDecor.astro';
-import insta1 from '../assets/instagram/insta-1.jpg';
-import insta2 from '../assets/instagram/insta-2.jpg';
-import insta3 from '../assets/instagram/insta-3.jpg';
+import BotanicalGoldDecor from './BotanicalGoldDecor.astro';
 import insta4 from '../assets/instagram/insta-4.jpg';
+import insta6 from '../assets/instagram/insta-6.jpg';
+import insta7 from '../assets/instagram/insta-7.jpg';
 
 const instagramUrl = 'https://www.instagram.com/jhacademylko/';
 
 const instaLooks = [
   {
-    image: insta1,
-    tag: 'Soft Berry Glam',
-    caption: 'Studio Glow & Sleek Hair',
-    alt: 'Jawed Habib Academy Lucknow student portfolio portrait featuring soft berry eye makeup and sleek straight hair',
-  },
-  {
-    image: insta2,
-    tag: 'Traditional Bridal',
-    caption: 'Classic Red Bridal Finish',
-    alt: 'Jawed Habib Academy Lucknow traditional Indian bridal look in crimson dupatta with bold red lip and gold nath',
-  },
-  {
-    image: insta3,
-    tag: 'Party & Reception',
-    caption: 'Statement Liner & Berry Lip',
-    alt: 'Jawed Habib Academy Lucknow contemporary party makeup look with winged eyeliner and magenta lip',
-  },
-  {
     image: insta4,
     tag: 'Royal Bridal',
     caption: 'Bridal Lehenga & Jewellery Styling',
     alt: 'Jawed Habib Academy Lucknow royal Indian bridal look in red embroidered lehenga with maang tikka and kundan necklace',
+  },
+  {
+    image: insta6,
+    tag: 'Festive Bridal',
+    caption: 'Radha Look & Floral Artistry',
+    alt: 'Jawed Habib Academy Lucknow festive Radha bridal look with pink rose floral crown, decorative bindi art, pink shimmer eyes and peacock feather',
+  },
+  {
+    image: insta7,
+    tag: 'Bridal Glam',
+    caption: 'Plum Halo Eye & Jewellery Look',
+    alt: 'Jawed Habib Academy Lucknow bridal makeup look with plum halo eye shadow, berry matte lip, emerald-drop gold nath and traditional jewellery',
   },
 ];
 ---
@@ -39,8 +33,9 @@ const instaLooks = [
 <section
   id="instagram"
   aria-labelledby="instagram-heading"
-  class="relative overflow-hidden border-t border-[#EAE0D5] bg-white py-16 text-[#292725] md:py-24"
+  class="bg-silk-cream relative overflow-hidden border-t border-[#D8B77A]/35 py-16 text-[#292725] md:py-24"
 >
+  <BotanicalGoldDecor placement="section" density="subtle" />
   <SilkWaveDecor position="top-right" variant="subtle" />
 
   <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
@@ -91,9 +86,9 @@ const instaLooks = [
       </div>
     </div>
 
-    <!-- Staggered 4-Card Editorial Portrait Grid -->
+    <!-- Staggered 6-Card Editorial Portrait Grid -->
     <div
-      class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 lg:pb-6"
+      class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 lg:pb-6"
       data-reveal
     >
       {instaLooks.map((item, idx) => (
@@ -103,8 +98,8 @@ const instaLooks = [
           rel="noopener noreferrer"
           aria-label={`${item.caption} — View on Jawed Habib Academy Instagram`}
           class:list={[
-            'group relative block overflow-hidden rounded-2xl border border-[#EAE0D5] bg-[#FAF6F1] p-2.5 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#8B0E18]/35 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B0E18]',
-            idx % 2 === 1 ? 'lg:translate-y-6' : '',
+            'botanical-gold-frame group relative block overflow-hidden rounded-2xl border border-[#D8B77A]/45 bg-[#FAF6F1] p-2.5 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#D8B77A] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B0E18]',
+            idx % 3 === 1 ? 'lg:translate-y-4' : '',
           ]}
         >
           <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#292725]">
@@ -112,7 +107,7 @@ const instaLooks = [
               src={item.image}
               alt={item.alt}
               widths={[320, 490]}
-              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 23vw"
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
               loading="lazy"
               class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
             />

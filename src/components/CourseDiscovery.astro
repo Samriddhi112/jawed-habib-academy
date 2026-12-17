@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import SilkWaveDecor from './SilkWaveDecor.astro';
+import BotanicalGoldDecor from './BotanicalGoldDecor.astro';
 import aboutHairCraft from '../assets/placeholders/about-hair-craft.jpg';
 import indianBridal from '../assets/placeholders/indian-bridal-showcase.jpg';
 import courseSkin from '../assets/placeholders/course-skin.jpg';
@@ -39,6 +40,7 @@ const courseCards = [
   aria-labelledby="courses-heading"
   class="bg-silk-cream relative overflow-hidden py-16 text-[#292725] md:py-20"
 >
+  <BotanicalGoldDecor placement="section" density="subtle" />
   <SilkWaveDecor position="top-right" variant="subtle" />
   <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
     <!-- Centered Header -->
@@ -64,7 +66,7 @@ const courseCards = [
       {courseCards.map((card) => (
         <a
           href={card.href}
-          class="group flex flex-col overflow-hidden rounded-xl border border-[#EAE0D5] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+          class="botanical-gold-frame group flex flex-col overflow-hidden rounded-xl border border-[#D8B77A]/45 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#D8B77A] hover:shadow-xl"
         >
           <div class="aspect-[4/3] w-full overflow-hidden bg-[#F7F1E9]">
             <Image

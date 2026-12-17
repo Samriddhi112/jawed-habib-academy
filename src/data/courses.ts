@@ -7,6 +7,9 @@ import courseSkin from '../assets/placeholders/course-skin.jpg';
 import courseNails from '../assets/placeholders/course-nails.jpg';
 import editorialBridal from '../assets/placeholders/editorial-bridal.jpg';
 import editorialTools from '../assets/placeholders/editorial-tools.jpg';
+import trackBridalCrimson from '../assets/gallery/track-bridal-crimson.jpg';
+import trackBridalSilver from '../assets/gallery/track-bridal-silver.jpg';
+import trackBridalPink from '../assets/gallery/track-bridal-pink.jpg';
 
 export { heroEditorial, aboutHairCraft, academyStudio, courseMakeup, courseSkin, courseNails, editorialBridal, editorialTools };
 
@@ -25,6 +28,8 @@ export interface CourseTrack {
   certificationNote: string;
   image: ImageMetadata;
   imageAlt: string;
+  visualCaption?: string;
+  galleryImages?: { image: ImageMetadata; alt: string; label: string }[];
   idealFor: string[];
   curriculumHighlights: string[];
   practicalFocus: string[];
@@ -142,9 +147,27 @@ export const courseTracks: CourseTrack[] = [
     durationNote: 'Schedule & batch duration confirmed by Gomti Nagar campus',
     feeNote: 'Fee structure shared directly upon admission counselling',
     certificationNote: 'Certification details provided during course counselling',
-    image: editorialBridal,
+    image: trackBridalCrimson,
     imageAlt:
-      'Temporary editorial placeholder portrait featuring refined bridal and editorial beauty styling',
+      'Jawed Habib Academy Lucknow classic red bridal makeup look with maang tikka, kundan necklace, and embroidered lehenga',
+    visualCaption: 'Makeup · Academy Bridal Portfolio',
+    galleryImages: [
+      {
+        image: trackBridalCrimson,
+        label: 'Crimson Bridal',
+        alt: 'Jawed Habib Academy Lucknow classic red bridal makeup look with maang tikka, kundan necklace, and embroidered lehenga',
+      },
+      {
+        image: trackBridalSilver,
+        label: 'Reception Glam',
+        alt: 'Jawed Habib Academy Lucknow reception beauty look in silver embellished lehenga with soft smoky eyes and diamond necklace',
+      },
+      {
+        image: trackBridalPink,
+        label: 'Rose Bridal',
+        alt: 'Jawed Habib Academy Lucknow pink bridal makeup look with floral hair gajra, ruby-pearl maang tikka, and gold nath',
+      },
+    ],
     idealFor: [
       'Learners focusing on bridal and event styling workflows',
       'Makeup students developing portfolio-ready editorial cohesion',

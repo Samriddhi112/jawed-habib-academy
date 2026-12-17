@@ -1,5 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import { academyInfo } from '../data/siteContent';
+import BotanicalGoldDecor from './BotanicalGoldDecor.astro';
+import aboutAcademyHd from '../assets/gallery/about-academy-hd.jpg';
 
 const points = [
   'Guided by experienced beauty & hair educators',
@@ -13,6 +16,7 @@ const points = [
   aria-labelledby="about-heading"
   class="bg-silk-ivory relative overflow-hidden py-16 text-[#292725] md:py-24"
 >
+  <BotanicalGoldDecor placement="section" density="subtle" />
   <!-- Subtle Watermark Monogram on Right Side (Matches Reference Style) -->
   <img
     src="/brand/jh-monogram.png"
@@ -34,11 +38,14 @@ const points = [
             aria-hidden="true"
           ></div>
 
-          <figure class="relative overflow-hidden rounded-xl border border-[#EAE0D5] bg-white">
+          <figure class="botanical-gold-frame relative overflow-hidden rounded-xl border border-[#D8B77A]/50 bg-white">
             <div class="aspect-[4/4.4] overflow-hidden">
-              <img
-                src="/images/academy/about-academy.jpg"
+              <Image
+                src={aboutAcademyHd}
                 alt="Students and faculty at Jawed Habib Academy, Gomti Nagar, Lucknow"
+                widths={[640, 1080]}
+                quality={92}
+                sizes="(max-width: 1024px) 100vw, 40vw"
                 loading="lazy"
                 class="h-full w-full object-cover object-top"
               />

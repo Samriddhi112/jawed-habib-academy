@@ -1,105 +1,89 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import PageHero from '../components/PageHero.astro';
+import SilkWaveDecor from '../components/SilkWaveDecor.astro';
+import BotanicalGoldDecor from '../components/BotanicalGoldDecor.astro';
 import EnquirySection from '../components/EnquirySection.astro';
 import Footer from '../components/Footer.astro';
-import { editorialTools } from '../data/courses';
-import hairPrecisionCut from '../assets/gallery/hair-precision-cut.jpg';
-import hairCaramelSectioning from '../assets/gallery/hair-caramel-sectioning.jpg';
-import makeupBridalSession from '../assets/gallery/makeup-bridal-session.jpg';
-import makeupEyeBlending from '../assets/gallery/makeup-eye-blending.jpg';
-import skinRadiantGlow from '../assets/gallery/skin-radiant-glow.jpg';
-import skinSpaFacial from '../assets/gallery/skin-spa-facial.jpg';
-import nailsFrenchArt from '../assets/gallery/nails-french-art.jpg';
-import nailsGelSculpting from '../assets/gallery/nails-gel-sculpting.jpg';
-import studioPracticeFloor from '../assets/gallery/studio-practice-floor.jpg';
+import studentGroupShowcase from '../assets/gallery/student-group-showcase.jpg';
+import bridalRedLehenga from '../assets/gallery/bridal-red-lehenga.jpg';
+import partySilverTiara from '../assets/gallery/party-silver-tiara.jpg';
+import bridalKundanCloseup from '../assets/gallery/bridal-kundan-closeup.jpg';
+import bridalPeacockRed from '../assets/gallery/bridal-peacock-red.jpg';
 
 const categories = ['All', 'Hair', 'Makeup', 'Skin', 'Nails', 'Studio'];
 
-const items = [
+interface GalleryItem {
+  title: string;
+  category: 'Hair' | 'Makeup' | 'Skin' | 'Nails' | 'Studio';
+  image?: ImageMetadata;
+  publicSrc?: string;
+  alt: string;
+  objectPosition?: string;
+}
+
+const items: GalleryItem[] = [
   {
-    title: 'Berry French & Dot Manicure',
-    category: 'Nails',
-    image: nailsFrenchArt,
-    alt: 'Temporary editorial placeholder close-up of glossy berry-pink and cream French nail art with white dots',
-  },
-  {
-    title: 'Bridal Eye Detail Session',
-    category: 'Makeup',
-    image: makeupBridalSession,
-    alt: 'Temporary editorial placeholder of an Indian makeup artist applying bridal eye makeup in studio',
-  },
-  {
-    title: 'Precision Haircut & Shear Craft',
-    category: 'Hair',
-    image: hairPrecisionCut,
-    alt: 'Temporary editorial placeholder close-up of a hairstylist cutting sleek hair sections with salon shears',
-  },
-  {
-    title: 'Dewy Under-Eye Glow Ritual',
-    category: 'Skin',
-    image: skinRadiantGlow,
-    alt: 'Temporary editorial placeholder beauty portrait highlighting fresh dewy skincare glow',
-  },
-  {
-    title: 'Soft Bronze Glam Blending',
-    category: 'Makeup',
-    image: makeupEyeBlending,
-    alt: 'Temporary editorial placeholder close-up of studio makeup brush blending bronze eye shadow',
-  },
-  {
-    title: 'Gel Extension Brush Sculpting',
-    category: 'Nails',
-    image: nailsGelSculpting,
-    alt: 'Temporary editorial placeholder close-up of gel nail sculpting with a fine manicure brush',
-  },
-  {
-    title: 'Caramel Highlight Sectioning',
-    category: 'Hair',
-    image: hairCaramelSectioning,
-    alt: 'Temporary editorial placeholder showing honey-caramel coloured hair sectioned cleanly with a tail comb',
-  },
-  {
-    title: 'Relaxing Facial Studio Care',
-    category: 'Skin',
-    image: skinSpaFacial,
-    alt: 'Temporary editorial placeholder of a serene aesthetician performing a studio facial treatment',
-  },
-  {
-    title: 'Trainee Mirror Practice Floor',
+    title: 'Academy Batch & Bridal Showcase',
     category: 'Studio',
-    image: studioPracticeFloor,
-    alt: 'Temporary editorial placeholder of beauty academy trainees practicing hair styling at vanity mirrors',
+    image: studentGroupShowcase,
+    alt: 'Students, bridal models, faculty, and director Jitendra Mishra at Jawed Habib Academy, Gomti Nagar, Lucknow',
+    objectPosition: 'object-center',
   },
   {
-    title: 'Precision Styling Instruments',
-    category: 'Studio',
-    image: editorialTools,
-    alt: 'Temporary editorial placeholder flat-lay of salon shears, combs, and makeup brushes',
+    title: 'Crimson Bridal Lehenga & Nath Look',
+    category: 'Makeup',
+    image: bridalRedLehenga,
+    alt: 'Jawed Habib Academy Lucknow student bridal portfolio featuring crimson lehenga, maang tikka, gold nath, and traditional bangles',
+    objectPosition: 'object-top',
+  },
+  {
+    title: 'Silver Tiara & Smoky Shimmer Glam',
+    category: 'Makeup',
+    image: partySilverTiara,
+    alt: 'Jawed Habib Academy Lucknow reception makeup look with silver floral tiara, smoky shimmer eyes, and statement choker',
+    objectPosition: 'object-top',
+  },
+  {
+    title: 'Kundan Matha Patti Bridal Portrait',
+    category: 'Makeup',
+    image: bridalKundanCloseup,
+    alt: 'Jawed Habib Academy Lucknow close-up bridal makeup featuring bronze shimmer eyes, kundan matha patti, and gold nath',
+    objectPosition: 'object-top',
+  },
+  {
+    title: 'Royal Red Bridal & Festive Artistry',
+    category: 'Makeup',
+    image: bridalPeacockRed,
+    alt: 'Jawed Habib Academy Lucknow signature red bridal makeup with kundan jewellery and peacock feather styling',
+    objectPosition: 'object-top',
   },
 ];
 ---
 
 <Layout
   title="Student Work & Academy Gallery | Jawed Habib Academy, Lucknow"
-  description="Browse the visual lookbook of Jawed Habib Academy, Gomti Nagar, Lucknow across hair styling, makeup artistry, skin aesthetics, and nail design."
+  description="Browse original student work, bridal transformations, and studio moments at Jawed Habib Academy, Gomti Nagar, Lucknow."
 >
   <Navbar />
 
   <main id="main-content" class="bg-[#F5EFE5] text-[#292725]">
     <PageHero
-      eyebrow="Visual Lookbook · Gomti Nagar, Lucknow"
+      eyebrow="Our Gallery"
       titlePrefix="Academy"
       titleAccent="Gallery"
-      subtitle="All frames below are temporary Indian & Indo-Western editorial placeholders representing our visual aesthetic until verified student and campus photographs are supplied."
+      subtitle="Original photographs showcasing our students, bridal transformations, salon training, and studio life at Jawed Habib Academy, Lucknow."
       breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Gallery' }]}
     />
 
     <!-- Filter Bar & Asymmetric Lookbook Grid -->
-    <section class="bg-[#F5EFE5] py-16 md:py-24">
-      <div class="mx-auto max-w-[1500px] px-6 sm:px-10 md:px-12">
+    <section class="bg-silk-cream relative overflow-hidden py-16 md:py-24">
+      <BotanicalGoldDecor placement="section" />
+      <SilkWaveDecor position="bottom-left" variant="subtle" />
+      <div class="relative z-10 mx-auto max-w-[1500px] px-6 sm:px-10 md:px-12">
         <div
           class="mb-12 flex flex-wrap gap-3 border-b border-[#D8C4A7] pb-8"
           role="group"
@@ -123,51 +107,78 @@ const items = [
         </div>
 
         <div class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, idx) => (
-            <figure
-              data-gallery-item
-              data-category={item.category}
-              class:list={[
-                'group overflow-hidden rounded-[6px] border border-[#D8C4A7] bg-[#292725] shadow-sm transition-colors hover:border-[#D8B77A]',
-                idx % 3 === 1 ? 'lg:translate-y-6' : '',
-              ]}
-            >
-              <button
-                type="button"
-                data-pg-lightbox
-                data-src={item.image.src}
-                data-alt={item.alt}
-                data-title={item.title}
-                data-cat={`${item.category} · Placeholder Visual`}
-                class="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#702C3B]"
+          {items.map((item, idx) => {
+            const lightboxSrc = item.publicSrc ?? item.image!.src;
+            const posClass = item.objectPosition ?? 'object-top';
+            return (
+              <figure
+                data-gallery-item
+                data-category={item.category}
+                class:list={[
+                  'botanical-gold-frame group overflow-hidden rounded-[6px] border border-[#D8B77A]/50 bg-[#292725] shadow-sm transition-colors hover:border-[#D8B77A]',
+                  idx % 3 === 1 ? 'lg:translate-y-6' : '',
+                ]}
               >
-                <div class="aspect-[3/4] overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    widths={[460, 760]}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 31vw"
-                    loading="lazy"
-                    class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
-                <figcaption class="flex items-center justify-between border-t border-[#D8C4A7]/40 bg-white px-5 py-4 text-[#292725]">
-                  <div>
-                    <span class="block font-serif text-xl font-semibold text-[#292725]">
-                      {item.title}
-                    </span>
-                    <span class="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.2em] text-[#702C3B]">
-                      {item.category} · Placeholder
-                    </span>
+                <button
+                  type="button"
+                  data-pg-lightbox
+                  data-src={lightboxSrc}
+                  data-alt={item.alt}
+                  data-title={item.title}
+                  data-cat={`${item.category} · Jawed Habib Academy`}
+                  class="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#702C3B]"
+                >
+                  <div class="aspect-[3/4] overflow-hidden">
+                    {item.publicSrc ? (
+                      <img
+                        src={item.publicSrc}
+                        alt={item.alt}
+                        loading="lazy"
+                        class:list={[
+                          'h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]',
+                          posClass,
+                        ]}
+                      />
+                    ) : (
+                      <Image
+                        src={item.image!}
+                        alt={item.alt}
+                        widths={[480, 800]}
+                        quality={90}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 31vw"
+                        loading="lazy"
+                        class:list={[
+                          'h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]',
+                          posClass,
+                        ]}
+                      />
+                    )}
                   </div>
-                  <span class="flex h-7 w-7 items-center justify-center rounded-full border border-[#D8B77A]/50 bg-[#F5EFE5] text-xs font-semibold text-[#702C3B] transition group-hover:bg-[#702C3B] group-hover:text-[#F5EFE5]" aria-hidden="true">
-                    +
-                  </span>
-                </figcaption>
-              </button>
-            </figure>
-          ))}
+                  <figcaption class="flex items-center justify-between border-t border-[#D8C4A7]/40 bg-white px-5 py-4 text-[#292725]">
+                    <div>
+                      <span class="block font-serif text-xl font-semibold text-[#292725]">
+                        {item.title}
+                      </span>
+                      <span class="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.2em] text-[#702C3B]">
+                        {item.category}
+                      </span>
+                    </div>
+                    <span class="flex h-7 w-7 items-center justify-center rounded-full border border-[#D8B77A]/50 bg-[#F5EFE5] text-xs font-semibold text-[#702C3B] transition group-hover:bg-[#702C3B] group-hover:text-[#F5EFE5]" aria-hidden="true">
+                      +
+                    </span>
+                  </figcaption>
+                </button>
+              </figure>
+            );
+          })}
         </div>
+
+        <p
+          id="gallery-empty-state"
+          class="hidden rounded-xl border border-[#D8C4A7] bg-white px-6 py-10 text-center text-sm text-[#292725]/75"
+        >
+          Original academy photographs for this category are being curated and will be added soon.
+        </p>
       </div>
 
       <!-- Accessible Lightbox -->
@@ -205,6 +216,7 @@ const items = [
 <script>
   const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-filter]'));
   const galleryEls = Array.from(document.querySelectorAll<HTMLElement>('[data-gallery-item]'));
+  const emptyState = document.getElementById('gallery-empty-state');
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -221,10 +233,16 @@ const items = [
         b.classList.toggle('text-[#292725]', !active);
       });
 
+      let visibleCount = 0;
       galleryEls.forEach((item) => {
         const match = cat === 'All' || item.dataset.category === cat;
         item.classList.toggle('hidden', !match);
+        if (match) visibleCount += 1;
       });
+
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+      }
     });
   });
 

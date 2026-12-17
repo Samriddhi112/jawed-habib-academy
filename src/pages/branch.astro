@@ -1,0 +1,151 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import SilkWaveDecor from '../components/SilkWaveDecor.astro';
+import BotanicalGoldDecor from '../components/BotanicalGoldDecor.astro';
+import EnquirySection from '../components/EnquirySection.astro';
+import Footer from '../components/Footer.astro';
+
+const academyBranches = [
+  {
+    area: 'Alambagh',
+    name: 'Jawed Habib Hair & Beauty Academy',
+    address: '3rd Floor, Phoenix United Mall, Kanpur Road, Alambagh, Lucknow',
+    email: 'stylemyways@gmail.com',
+    phone: '+91-9918857367',
+    telHref: 'tel:+919918857367',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=Jawed+Habib+Hair+%26+Beauty+Academy+Phoenix+United+Mall+Kanpur+Road+Alambagh+Lucknow',
+  },
+  {
+    area: 'Indira Nagar',
+    name: 'Jawed Habib Hair Xpreso',
+    address: 'Big Bazaar Building, Bhoothnath Market, Indira Nagar, Lucknow - 226016',
+    email: 'styleurways@gmail.com',
+    phone: '+91-7007354314',
+    telHref: 'tel:+917007354314',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=Jawed+Habib+Hair+Xpreso+Bhoothnath+Market+Indira+Nagar+Lucknow+226016',
+  },
+  {
+    area: 'Gomti Nagar',
+    name: 'Habibs Hair & Beauty Academy',
+    address: '3/89, Vivek Khand, Near A1 Bakery, Mithaiwala Chauraha, Gomti Nagar, Lucknow',
+    email: 'habibgomtinagar@gmail.com',
+    phone: '+91-5224077083',
+    telHref: 'tel:+915224077083',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=Habibs+Hair+%26+Beauty+Academy+3%2F89+Vivek+Khand+Mithaiwala+Chauraha+Gomti+Nagar+Lucknow',
+  },
+];
+---
+
+<Layout
+  title="Our Academy Branches | Jawed Habib Academy, Lucknow"
+  description="Find your nearest Jawed Habib Academy branch in Lucknow across Alambagh, Indira Nagar, and Gomti Nagar."
+>
+  <Navbar />
+
+  <main id="main-content" class="bg-[#F5EFE5] text-[#292725]">
+    <PageHero
+      titlePrefix="Our Academy"
+      titleAccent="Branches"
+      subtitle="Find your nearest Jawed Habib Academy in Lucknow and visit us today."
+      breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Branch' }]}
+    />
+
+    <!-- Our Academy Branches (Campus Locations in Lucknow) -->
+    <section
+      aria-labelledby="branches-heading"
+      class="bg-silk-cream relative overflow-hidden py-16 text-[#292725] md:py-24"
+    >
+      <BotanicalGoldDecor placement="section" density="subtle" />
+      <SilkWaveDecor position="bottom-left" variant="subtle" />
+
+      <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+        <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#8B0E18]">
+            Campus &amp; Centres · Lucknow
+          </p>
+          <h2
+            id="branches-heading"
+            class="mt-2 font-serif text-3xl font-semibold text-[#8B0E18] sm:text-4xl lg:text-[2.75rem]"
+          >
+            Our Academy Branches
+          </h2>
+          <p class="mt-3 text-sm text-[#292725]/75 sm:text-base">
+            Find your nearest Jawed Habib Academy in Lucknow and visit us today
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3" data-reveal>
+          {academyBranches.map((branch) => (
+            <article class="botanical-gold-frame group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#D8B77A]/45 border-t-4 border-t-[#8B0E18] bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#D8B77A] hover:shadow-xl sm:p-8">
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="inline-flex items-center gap-2 rounded-full border border-[#EAE0D5] bg-[#FAF6F1] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#8B0E18]">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-3.5 w-3.5" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                    </svg>
+                    <span>{branch.area}</span>
+                  </span>
+                </div>
+
+                <h3 class="mt-5 font-serif text-2xl font-semibold leading-snug text-[#292725] transition-colors group-hover:text-[#8B0E18]">
+                  {branch.name}
+                </h3>
+                <p class="mt-2.5 text-sm leading-[1.75] text-[#292725]/75">
+                  {branch.address}
+                </p>
+
+                <div class="mt-6 space-y-2.5 rounded-xl border border-[#EFE6DA] bg-[#FAF6F1] p-4 text-sm">
+                  <a
+                    href={`mailto:${branch.email}`}
+                    class="flex items-center gap-3 text-[#292725]/85 transition hover:text-[#8B0E18]"
+                  >
+                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#EAE0D5] bg-white text-[#8B0E18]" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">
+                        <path d="M3 4a2 2 0 00-2 2v1.161l8.441 4.221a1.25 1.25 0 001.118 0L19 7.162V6a2 2 0 00-2-2H3z" />
+                        <path d="M19 8.839l-7.77 3.885a2.75 2.75 0 01-2.46 0L1 8.839V14a2 2 0 002 2h14a2 2 0 002-2V8.839z" />
+                      </svg>
+                    </span>
+                    <span class="truncate">{branch.email}</span>
+                  </a>
+
+                  <a
+                    href={branch.telHref}
+                    class="flex items-center gap-3 text-[#292725]/85 transition hover:text-[#8B0E18]"
+                  >
+                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#EAE0D5] bg-white text-[#8B0E18]" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">
+                        <path fill-rule="evenodd" d="M2 3.5A1.5 1.5 0 013.5 2h1.148a1.5 1.5 0 011.465 1.175l.716 3.223a1.5 1.5 0 01-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 006.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 011.767-1.052l3.223.716A1.5 1.5 0 0118 15.352V16.5a1.5 1.5 0 01-1.5 1.5H15c-1.149 0-2.263-.15-3.326-.43A13.022 13.022 0 012.43 8.326 13.019 13.019 0 012 5V3.5z" clip-rule="evenodd" />
+                      </svg>
+                    </span>
+                    <span>{branch.phone}</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <a
+                  href={branch.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex w-full items-center justify-center rounded-full bg-[#8B0E18] px-6 py-3 text-xs font-semibold tracking-wide text-white shadow-sm transition hover:bg-[#6E0912]"
+                >
+                  Get Direction
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <EnquirySection />
+  </main>
+
+  <Footer />
+</Layout>

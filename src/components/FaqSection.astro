@@ -1,12 +1,14 @@
 ---
 import { academyFaqs } from '../data/siteContent';
+import BotanicalGoldDecor from './BotanicalGoldDecor.astro';
 ---
 
 <section
   aria-labelledby="faq-heading"
-  class="border-t border-[#EAE0D5] bg-[#F7F1E9] py-16 text-[#292725] md:py-24"
+  class="bg-silk-cream relative overflow-hidden border-t border-[#D8B77A]/35 py-16 text-[#292725] md:py-24"
 >
-  <div class="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+  <BotanicalGoldDecor placement="section" density="subtle" />
+  <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
       <div class="lg:col-span-4" data-reveal>
         <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#8B0E18]">
@@ -25,7 +27,7 @@ import { academyFaqs } from '../data/siteContent';
 
       <div class="space-y-3 lg:col-span-8" data-reveal>
         {academyFaqs.map((faq, idx) => (
-          <details class="group rounded-xl border border-[#EAE0D5] bg-white px-6 py-5 shadow-xs" open={idx === 0}>
+          <details class="botanical-gold-frame group rounded-xl border border-[#D8B77A]/40 bg-white px-6 py-5 shadow-xs" open={idx === 0}>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left">
               <span class="font-serif text-xl font-semibold text-[#292725] transition-colors group-hover:text-[#8B0E18] sm:text-2xl">
                 {faq.question}

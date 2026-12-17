@@ -8,6 +8,7 @@ const { position = 'top-right', variant = 'default' } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 8);
 const gradMainId = `silk-main-${position}-${uid}`;
 const gradFoldId = `silk-fold-${position}-${uid}`;
+const goldRimId = `silk-gold-rim-${position}-${uid}`;
 const opacityClass = variant === 'subtle' ? 'opacity-80' : 'opacity-95';
 ---
 
@@ -33,6 +34,11 @@ const opacityClass = variant === 'subtle' ? 'opacity-80' : 'opacity-95';
         <stop offset="0%" stop-color="#B82C38" stop-opacity="0.72" />
         <stop offset="100%" stop-color="#6E0912" stop-opacity="0.88" />
       </linearGradient>
+      <linearGradient id={goldRimId} x1="65" y1="0" x2="480" y2="190" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#D8B77A" stop-opacity="0.25" />
+        <stop offset="45%" stop-color="#E8CFA0" stop-opacity="0.92" />
+        <stop offset="100%" stop-color="#C29B57" stop-opacity="0.65" />
+      </linearGradient>
     </defs>
 
     <!-- Primary Flowing Crimson Ribbon -->
@@ -45,17 +51,26 @@ const opacityClass = variant === 'subtle' ? 'opacity-80' : 'opacity-95';
       d="M158 0C244 74 342 128 480 140V0H158Z"
       fill={`url(#${gradFoldId})`}
     />
-    <!-- Delicate Light Pearl Sheen Arc -->
+    <!-- Etched Translucent Botanical Leaf Silhouette Inside Silk Ribbon -->
+    <g opacity="0.28" stroke="#E8CFA0" stroke-width="1" fill="#D8B77A" fill-opacity="0.08">
+      <path d="M465 36C420 56 382 78 340 82" fill="none" stroke-linecap="round" />
+      <path d="M432 50C424 34 410 26 398 30C406 46 420 54 432 50Z" />
+      <path d="M398 66C390 50 374 44 362 48C370 64 386 70 398 66Z" />
+      <path d="M412 58C426 68 432 82 424 94C410 86 406 72 412 58Z" />
+      <path d="M374 74C386 86 388 100 378 108C368 98 368 84 374 74Z" />
+    </g>
+    <!-- Champagne-Gold Curved Ribbon Rim -->
     <path
-      d="M112 0C214 78 330 144 480 162"
-      stroke="rgba(255,255,255,0.42)"
-      stroke-width="1.6"
+      d="M72 0C168 62 286 154 480 184"
+      stroke={`url(#${goldRimId})`}
+      stroke-width="2.2"
       stroke-linecap="round"
     />
     <path
-      d="M72 0C168 62 286 154 480 184"
-      stroke="rgba(255,255,255,0.22)"
+      d="M112 0C214 78 330 144 480 162"
+      stroke="rgba(216,183,122,0.42)"
       stroke-width="1.2"
+      stroke-linecap="round"
     />
   </svg>
 ) : (
@@ -80,6 +95,11 @@ const opacityClass = variant === 'subtle' ? 'opacity-80' : 'opacity-95';
         <stop offset="0%" stop-color="#B82C38" stop-opacity="0.72" />
         <stop offset="100%" stop-color="#6E0912" stop-opacity="0.88" />
       </linearGradient>
+      <linearGradient id={goldRimId} x1="0" y1="36" x2="364" y2="220" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#D8B77A" stop-opacity="0.6" />
+        <stop offset="50%" stop-color="#E8CFA0" stop-opacity="0.92" />
+        <stop offset="100%" stop-color="#C29B57" stop-opacity="0.3" />
+      </linearGradient>
     </defs>
 
     <!-- Lower-Left Flowing Crimson Ribbon -->
@@ -92,17 +112,25 @@ const opacityClass = variant === 'subtle' ? 'opacity-80' : 'opacity-95';
       d="M0 98C96 132 184 174 282 220H0V98Z"
       fill={`url(#${gradFoldId})`}
     />
-    <!-- Delicate Light Pearl Sheen Arc -->
+    <!-- Etched Translucent Botanical Leaf Silhouette Inside Lower Silk Ribbon -->
+    <g opacity="0.28" stroke="#E8CFA0" stroke-width="1" fill="#D8B77A" fill-opacity="0.08">
+      <path d="M18 188C58 172 94 152 132 148" fill="none" stroke-linecap="round" />
+      <path d="M48 174C56 188 70 194 82 190C74 176 60 170 48 174Z" />
+      <path d="M84 158C92 172 108 178 120 172C112 158 96 152 84 158Z" />
+      <path d="M62 168C50 158 46 144 54 134C66 142 70 156 62 168Z" />
+    </g>
+    <!-- Champagne-Gold Curved Ribbon Rim -->
     <path
-      d="M0 64C108 112 210 166 324 220"
-      stroke="rgba(255,255,255,0.42)"
-      stroke-width="1.6"
+      d="M0 36C116 86 226 154 364 220"
+      stroke={`url(#${goldRimId})`}
+      stroke-width="2.2"
       stroke-linecap="round"
     />
     <path
-      d="M0 36C116 86 226 154 364 220"
-      stroke="rgba(255,255,255,0.22)"
+      d="M0 64C108 112 210 166 324 220"
+      stroke="rgba(216,183,122,0.42)"
       stroke-width="1.2"
+      stroke-linecap="round"
     />
   </svg>
 )}

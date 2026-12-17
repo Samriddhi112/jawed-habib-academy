@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import PageHero from '../../components/PageHero.astro';
+import SilkWaveDecor from '../../components/SilkWaveDecor.astro';
+import BotanicalGoldDecor from '../../components/BotanicalGoldDecor.astro';
 import LearningExperience from '../../components/LearningExperience.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import EnquirySection from '../../components/EnquirySection.astro';
@@ -26,8 +28,10 @@ import { courseCategories, courseTracks } from '../../data/courses';
     />
 
     <!-- Filter Bar & Course Tracks Grid -->
-    <section class="bg-[#F5EFE5] py-16 md:py-24">
-      <div class="mx-auto max-w-[1500px] px-6 sm:px-10 md:px-12">
+    <section class="bg-silk-cream relative overflow-hidden py-16 md:py-24">
+      <BotanicalGoldDecor placement="section" />
+      <SilkWaveDecor position="bottom-left" variant="subtle" />
+      <div class="relative z-10 mx-auto max-w-[1500px] px-6 sm:px-10 md:px-12">
         <div
           class="mb-12 flex flex-wrap items-center gap-3 border-b border-[#D8C4A7] pb-8"
           role="group"
@@ -58,7 +62,7 @@ import { courseCategories, courseTracks } from '../../data/courses';
             <article
               data-course-card
               data-category={course.category}
-              class="group grid grid-cols-1 overflow-hidden rounded-[6px] border border-[#D8C4A7] bg-white shadow-sm transition-colors duration-300 hover:border-[#D8B77A] sm:grid-cols-12"
+              class="botanical-gold-frame group grid grid-cols-1 overflow-hidden rounded-[6px] border border-[#D8B77A]/50 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D8B77A] hover:shadow-lg sm:grid-cols-12"
             >
               <div class="relative overflow-hidden bg-[#292725] sm:col-span-5">
                 <a href={`/courses/${course.slug}`} class="block h-full">

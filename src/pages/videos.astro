@@ -1,398 +1,624 @@
 ---
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import PageHero from '../components/PageHero.astro';
 import SilkWaveDecor from '../components/SilkWaveDecor.astro';
+import BotanicalGoldDecor from '../components/BotanicalGoldDecor.astro';
 import EnquirySection from '../components/EnquirySection.astro';
 import Footer from '../components/Footer.astro';
-import {
-  heroEditorial,
-  aboutHairCraft,
-  academyStudio,
-  courseMakeup,
-  courseNails,
-  editorialBridal,
-  editorialTools,
-} from '../data/courses';
-import trainingFloor from '../assets/placeholders/hair-makeup-training.jpg';
-import hairColorWaves from '../assets/placeholders/hair-color-waves.jpg';
-import indianBridal from '../assets/placeholders/indian-bridal-showcase.jpg';
 
-const videoCategories = ['All', 'Campus', 'Hair', 'Makeup', 'Nails'];
+type VideoCategory = 'Featured' | 'Portrait' | 'Extended' | 'Short Clips';
 
-interface ReelItem {
+interface AcademyVideo {
   id: string;
-  category: 'Campus' | 'Hair' | 'Makeup' | 'Nails';
+  filename: string;
   title: string;
+  category: 'Portrait' | 'Extended' | 'Short Clips';
+  format: 'MP4' | 'MOV';
+  mimeType: string;
+  durationSec: number;
+  durationLabel: string;
+  resolution: string;
+  orientation: 'Landscape' | 'Portrait';
+  sizeLabel: string;
+  featured?: boolean;
   summary: string;
-  poster?: ImageMetadata;
-  posterSrc?: string;
-  alt: string;
-  badgeText: string;
 }
 
-const reels: ReelItem[] = [
+const academyVideos: AcademyVideo[] = [
   {
-    id: 'campus-community',
-    category: 'Campus',
-    title: 'Gomti Nagar Students & Faculty Batch',
-    summary: 'Campus moments celebrating practical hair, makeup, and bridal training sessions with faculty at Jawed Habib Academy, Gomti Nagar, Lucknow.',
-    posterSrc: '/images/academy/about-academy.jpg',
-    alt: 'Students and faculty at Jawed Habib Academy, Gomti Nagar, Lucknow',
-    badgeText: 'Campus · Lucknow Academy',
+    id: 'jh-academy-showcase',
+    filename: 'javed-habib.mp4',
+    title: 'Jawed Habib Academy Showcase (Main Film)',
+    category: 'Extended',
+    format: 'MP4',
+    mimeType: 'video/mp4',
+    durationSec: 62.8,
+    durationLabel: '1:03',
+    resolution: '1920×780',
+    orientation: 'Landscape',
+    sizeLabel: '35.5 MB',
+    featured: true,
+    summary: 'Official academy showcase MP4 reel (H.264 + AAC, faststart web-ready) from Jawed Habib Academy, Lucknow.',
   },
   {
-    id: 'campus-director',
-    category: 'Campus',
-    title: 'Founder & Mentorship Desk',
-    summary: 'Guidance from Founder Uttendra Mishra focused on building confidence, studio discipline, and career readiness for every beauty learner.',
-    posterSrc: '/images/academy/director.jpg',
-    alt: 'Uttendra Mishra, Founder, Jawed Habib Academy at his desk',
-    badgeText: 'Campus · Leadership',
+    id: 'bzkz-5398',
+    filename: 'BZKZ5398.MOV',
+    title: 'Academy Portrait Reel (BZKZ5398)',
+    category: 'Portrait',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 9.6,
+    durationLabel: '0:10',
+    resolution: '720×1280',
+    orientation: 'Portrait',
+    sizeLabel: '7.5 MB',
+    featured: true,
+    summary: 'Original vertical academy clip (H.264 + AAC in MOV container) captured at Jawed Habib Academy.',
   },
   {
-    id: 'campus-tour',
-    category: 'Campus',
-    title: 'Gomti Nagar Studio & Training Floor',
-    summary: 'A closer look at dedicated hair stations, mirrors, and guided group demonstrations inside the training studio.',
-    poster: academyStudio,
-    alt: 'Temporary editorial placeholder poster for the academy studio tour video slot',
-    badgeText: 'Campus · Placeholder Slot',
+    id: 'c5425-mp4',
+    filename: 'C5425.MP4',
+    title: 'Studio Highlight Clip (C5425)',
+    category: 'Extended',
+    format: 'MP4',
+    mimeType: 'video/mp4',
+    durationSec: 19.2,
+    durationLabel: '0:19',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '128.0 MB',
+    featured: true,
+    summary: 'Original Full HD MP4 recording from the academy floor (Sony XAVC H.264 stream).',
   },
   {
-    id: 'training-floor',
-    category: 'Campus',
-    title: 'Hands-On Practical Floor Sessions',
-    summary: 'Interactive student practice rounds mentored step by step by academy hair and makeup educators.',
-    poster: trainingFloor,
-    alt: 'Temporary editorial placeholder poster showing Indian beauty academy students on the training floor',
-    badgeText: 'Campus · Placeholder Slot',
+    id: 'dsc-4849',
+    filename: 'DSC_4849.MOV',
+    title: 'Academy Session Clip (DSC_4849)',
+    category: 'Extended',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 10.6,
+    durationLabel: '0:11',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '65.9 MB',
+    featured: true,
+    summary: 'Original Full HD QuickTime recording of academy floor activity and training.',
   },
   {
-    id: 'hair-craft',
-    category: 'Hair',
-    title: 'Precision Sectioning & Blow-Dry Craft',
-    summary: 'Step-by-step classroom hair sectioning, comb tension, and thermal blow-dry styling demonstrations.',
-    poster: aboutHairCraft,
-    alt: 'Temporary editorial placeholder poster showing Indian hairstylist hands shaping hair waves',
-    badgeText: 'Hair · Placeholder Slot',
+    id: 'dsc-4672',
+    filename: 'DSC_4672.MOV',
+    title: 'Academy Training Clip (DSC_4672)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 7.5,
+    durationLabel: '0:08',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '48.4 MB',
+    summary: 'Original 1080p QuickTime studio footage from Jawed Habib Academy.',
   },
   {
-    id: 'hair-color',
-    category: 'Hair',
-    title: 'Hair Colour, Waves & Texture Finish',
-    summary: 'Dimensional colour application, glossy wave setting, and post-colour hair care training highlights.',
-    poster: hairColorWaves,
-    alt: 'Temporary editorial placeholder poster featuring warm chestnut-caramel hair color waves',
-    badgeText: 'Hair · Placeholder Slot',
+    id: 'dsc-4710',
+    filename: 'DSC_4710.MOV',
+    title: 'Academy Training Clip (DSC_4710)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 7.8,
+    durationLabel: '0:08',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '51.1 MB',
+    summary: 'Original 1080p QuickTime academy floor footage.',
   },
   {
-    id: 'hair-sculpting',
-    category: 'Hair',
-    title: 'Indo-Western Hair Styling Technique',
-    summary: 'Structured volume control, bridal bun architecture, and modern salon finishing techniques.',
-    poster: heroEditorial,
-    alt: 'Temporary editorial placeholder portrait featuring sculpted glossy hair styling',
-    badgeText: 'Hair · Placeholder Slot',
+    id: 'dsc-4859',
+    filename: 'DSC_4859.MOV',
+    title: 'Academy Training Clip (DSC_4859)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 7.2,
+    durationLabel: '0:07',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '45.9 MB',
+    summary: 'Original 1080p QuickTime academy session recording.',
   },
   {
-    id: 'bridal-prep',
-    category: 'Makeup',
-    title: 'Contemporary Indian Bridal Look',
-    summary: 'Complete Indian bridal skin preparation, eye detailing, lip balance, and veil setting demonstration.',
-    poster: indianBridal,
-    alt: 'Temporary editorial placeholder poster of contemporary Indian bridal makeup artistry',
-    badgeText: 'Makeup · Placeholder Slot',
+    id: 'dsc-4723',
+    filename: 'DSC_4723.mp4',
+    title: 'Extended Session Reel (DSC_4723)',
+    category: 'Extended',
+    format: 'MP4',
+    mimeType: 'video/mp4',
+    durationSec: 14.3,
+    durationLabel: '0:14',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '48.6 MB',
+    summary: 'Browser-ready 1080p MP4 (H.264 + AAC) converted from original academy footage (DSC_4723.MOV preserved).',
   },
   {
-    id: 'makeup-session',
-    category: 'Makeup',
-    title: 'Editorial & Complexion Artistry',
-    summary: 'Undertone matching, breathable base blending, and studio lighting makeup technique demonstrations.',
-    poster: courseMakeup,
-    alt: 'Temporary editorial placeholder poster for the makeup session video slot',
-    badgeText: 'Makeup · Placeholder Slot',
+    id: 'dsc-4729',
+    filename: 'DSC_4729.MOV',
+    title: 'Extended Session Reel (DSC_4729)',
+    category: 'Extended',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 17.1,
+    durationLabel: '0:17',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '111.1 MB',
+    summary: 'Original 1080p extended training demonstration clip.',
   },
   {
-    id: 'festive-makeup',
-    category: 'Makeup',
-    title: 'Festive Floral Bun & Makeup Harmony',
-    summary: 'Coordinating soft glam makeup tones with traditional Indian bridal hair and floral styling.',
-    poster: editorialBridal,
-    alt: 'Temporary editorial placeholder poster of festive bridal bun and glowing makeup',
-    badgeText: 'Makeup · Placeholder Slot',
+    id: 'dsc-4853',
+    filename: 'DSC_4853.MOV',
+    title: 'Academy Training Clip (DSC_4853)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 8.8,
+    durationLabel: '0:09',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '55.5 MB',
+    summary: 'Original 1080p QuickTime studio footage.',
   },
   {
-    id: 'nail-artistry',
-    category: 'Nails',
-    title: 'Nail Sculpting & Minimalist Extensions',
-    summary: 'Cuticle care, gel overlay shaping, French architecture, and clean salon nail extension workflows.',
-    poster: courseNails,
-    alt: 'Temporary editorial placeholder poster for the nail artistry video slot',
-    badgeText: 'Nails · Placeholder Slot',
+    id: 'dsc-4856',
+    filename: 'DSC_4856.MOV',
+    title: 'Academy Training Clip (DSC_4856)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 9.5,
+    durationLabel: '0:10',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '62.2 MB',
+    summary: 'Original 1080p QuickTime studio footage.',
   },
   {
-    id: 'nail-station',
-    category: 'Nails',
-    title: 'Studio Tools, Hygiene & Nail Prep Desk',
-    summary: 'Organizing sanitized beauty implements, brushes, and precision nail prep tools at the academy workstation.',
-    poster: editorialTools,
-    alt: 'Temporary editorial placeholder poster showing sanitized salon tools and brushes',
-    badgeText: 'Nails · Placeholder Slot',
+    id: 'dsc-7097',
+    filename: 'DSC_7097.MOV',
+    title: 'Academy Session Clip (DSC_7097)',
+    category: 'Extended',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 10.0,
+    durationLabel: '0:10',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '63.7 MB',
+    summary: 'Original 1080p QuickTime academy session recording.',
+  },
+  {
+    id: 'dsc-7091-copy3',
+    filename: 'DSC_7091 - Copy (3).MOV',
+    title: 'Academy Training Clip (DSC_7091)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 8.4,
+    durationLabel: '0:08',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '50.6 MB',
+    summary: 'Original 1080p QuickTime academy clip.',
+  },
+  {
+    id: 'dsc-7095',
+    filename: 'DSC_7095.MOV',
+    title: 'Academy Training Clip (DSC_7095)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 6.1,
+    durationLabel: '0:06',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '36.5 MB',
+    summary: 'Original 1080p QuickTime academy clip.',
+  },
+  {
+    id: 'dsc-7087',
+    filename: 'DSC_7087.MOV',
+    title: 'Academy Training Clip (DSC_7087)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 5.4,
+    durationLabel: '0:05',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '34.3 MB',
+    summary: 'Original 1080p QuickTime academy clip.',
+  },
+  {
+    id: 'dsc-7085-copy',
+    filename: 'DSC_7085 - Copy.MOV',
+    title: 'Academy Training Clip (DSC_7085)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 5.2,
+    durationLabel: '0:05',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '33.6 MB',
+    summary: 'Original 1080p QuickTime academy clip.',
+  },
+  {
+    id: 'dsc-7089',
+    filename: 'DSC_7089.MOV',
+    title: 'Academy Training Clip (DSC_7089)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 4.7,
+    durationLabel: '0:05',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '30.7 MB',
+    summary: 'Original 1080p QuickTime academy clip.',
+  },
+  {
+    id: 'dsc-7093',
+    filename: 'DSC_7093.MOV',
+    title: 'Academy Training Clip (DSC_7093)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 4.7,
+    durationLabel: '0:05',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '31.7 MB',
+    summary: 'Original 1080p QuickTime academy clip.',
+  },
+  {
+    id: 'dsc-7086',
+    filename: 'DSC_7086.MOV',
+    title: 'Academy Training Clip (DSC_7086)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 4.3,
+    durationLabel: '0:04',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '27.9 MB',
+    summary: 'Original 1080p QuickTime academy clip.',
+  },
+  {
+    id: 'dsc-7098',
+    filename: 'DSC_7098.MOV',
+    title: 'Academy Moment (DSC_7098)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 3.6,
+    durationLabel: '0:04',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '22.9 MB',
+    summary: 'Original 1080p short studio clip.',
+  },
+  {
+    id: 'dsc-7112',
+    filename: 'DSC_7112.MOV',
+    title: 'Academy Moment (DSC_7112)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 3.5,
+    durationLabel: '0:04',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '23.5 MB',
+    summary: 'Original 1080p short studio clip.',
+  },
+  {
+    id: 'dsc-7105',
+    filename: 'DSC_7105.MOV',
+    title: 'Academy Moment (DSC_7105)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 3.4,
+    durationLabel: '0:03',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '22.2 MB',
+    summary: 'Original 1080p short studio clip.',
+  },
+  {
+    id: 'dsc-4711',
+    filename: 'DSC_4711.MOV',
+    title: 'Studio Cutaway Clip (DSC_4711)',
+    category: 'Short Clips',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 1.1,
+    durationLabel: '0:01',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '8.9 MB',
+    summary: 'Brief 1080p studio cutaway clip.',
+  },
+  {
+    id: 'dsc-4973',
+    filename: 'DSC_4973.MOV',
+    title: 'Full Studio Session (DSC_4973)',
+    category: 'Extended',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 44.9,
+    durationLabel: '0:45',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '276.6 MB',
+    summary: 'Full 45-second academy session recording (large HD file; loads on play).',
+  },
+  {
+    id: 'dsc-4724',
+    filename: 'DSC_4724.MOV',
+    title: 'Full Workshop Reel (DSC_4724)',
+    category: 'Extended',
+    format: 'MOV',
+    mimeType: 'video/quicktime',
+    durationSec: 75.3,
+    durationLabel: '1:15',
+    resolution: '1920×1080',
+    orientation: 'Landscape',
+    sizeLabel: '458.4 MB',
+    summary: 'Longest 75-second studio recording from Jawed Habib Academy (large HD file; loads on play).',
   },
 ];
 
-const academyBranches = [
-  {
-    area: 'Alambagh',
-    name: 'Jawed Habib Hair & Beauty Academy',
-    address: '3rd Floor, Phoenix United Mall, Kanpur Road, Alambagh, Lucknow',
-    email: 'stylemyways@gmail.com',
-    phone: '+91-9918857367',
-    telHref: 'tel:+919918857367',
-    mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=Jawed+Habib+Hair+%26+Beauty+Academy+Phoenix+United+Mall+Kanpur+Road+Alambagh+Lucknow',
-  },
-  {
-    area: 'Indira Nagar',
-    name: 'Jawed Habib Hair Xpreso',
-    address: 'Big Bazaar Building, Bhoothnath Market, Indira Nagar, Lucknow - 226016',
-    email: 'styleurways@gmail.com',
-    phone: '+91-7007354314',
-    telHref: 'tel:+917007354314',
-    mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=Jawed+Habib+Hair+Xpreso+Bhoothnath+Market+Indira+Nagar+Lucknow+226016',
-  },
-  {
-    area: 'Gomti Nagar',
-    name: 'Habibs Hair & Beauty Academy',
-    address: '3/89, Vivek Khand, Near A1 Bakery, Mithaiwala Chauraha, Gomti Nagar, Lucknow',
-    email: 'habibgomtinagar@gmail.com',
-    phone: '+91-5224077083',
-    telHref: 'tel:+915224077083',
-    mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=Habibs+Hair+%26+Beauty+Academy+3%2F89+Vivek+Khand+Mithaiwala+Chauraha+Gomti+Nagar+Lucknow',
-  },
+const filterOptions: { key: 'All' | VideoCategory; label: string }[] = [
+  { key: 'All', label: `All Videos (${academyVideos.length})` },
+  { key: 'Extended', label: 'Extended (10s+)' },
+  { key: 'Short Clips', label: 'Short Clips' },
+  { key: 'Portrait', label: 'Portrait Reel' },
 ];
+
+const initialBatchSize = 6;
+
+const firstVideo = academyVideos[0];
+const firstVideoUrl = encodeURI(`/videos/${firstVideo.filename}`);
 ---
 
 <Layout
   title="Video Gallery | Jawed Habib Academy, Lucknow"
-  description="Video showcase architecture for Jawed Habib Academy, Gomti Nagar, Lucknow — featuring Campus, Hair, Makeup, and Nails highlights."
+  description="Watch original studio sessions, student training highlights, and campus reels from Jawed Habib Academy, Gomti Nagar, Lucknow."
 >
   <Navbar />
 
-  <main id="main-content" class="bg-[#292725] text-[#F5EFE5]">
+  <main id="main-content" class="bg-[#F5EFE5] text-[#292725]">
     <PageHero
-      eyebrow="Academy Reels · Gomti Nagar, Lucknow"
+      eyebrow="Academy Videos"
       titlePrefix="Video"
       titleAccent="Gallery"
-      subtitle="Explore studio glimpses across Campus life, Hair styling, Makeup artistry, and Nail design at Jawed Habib Academy, Lucknow."
+      subtitle="Original recordings from Jawed Habib Academy, Lucknow. Select any clip below to stream directly inside the on-page player."
       breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Videos' }]}
     />
 
-    <!-- Filter & Active Stage + Reel Grid -->
-    <section class="py-16 md:py-24">
-      <div class="mx-auto max-w-[1500px] px-6 sm:px-10 md:px-12">
-        <div class="mb-12 flex flex-wrap gap-3 border-b border-[#D8B77A]/20 pb-8" role="group" aria-label="Filter videos">
-          {videoCategories.map((cat, idx) => (
-            <button
-              type="button"
-              data-v-filter={cat}
-              aria-pressed={idx === 0 ? 'true' : 'false'}
-              class:list={[
-                'v-filter-btn rounded-full border px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] transition',
-                idx === 0
-                  ? 'border-[#D8B77A] bg-[#702C3B] text-[#F5EFE5]'
-                  : 'border-[#D8C4A7]/30 bg-transparent text-[#D8C4A7] hover:border-[#D8B77A] hover:text-white',
-              ]}
-            >
-              {cat}
-            </button>
-          ))}
+    <!-- Video Stage & Lazy-Loaded Gallery -->
+    <section class="bg-silk-cream relative overflow-hidden py-14 md:py-20">
+      <BotanicalGoldDecor placement="section" />
+      <SilkWaveDecor position="top-left" variant="subtle" />
+
+      <div class="relative z-10 mx-auto max-w-[1500px] px-6 sm:px-10 md:px-12">
+        <!-- Category Filters -->
+        <div
+          class="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#D8C4A7] pb-7"
+        >
+          <div class="flex flex-wrap gap-2.5" role="group" aria-label="Filter academy videos">
+            {filterOptions.map((opt, idx) => (
+              <button
+                type="button"
+                data-v-filter={opt.key}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'v-filter-btn rounded-full border px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] transition',
+                  idx === 0
+                    ? 'border-[#702C3B] bg-[#702C3B] text-[#F5EFE5]'
+                    : 'border-[#D8C4A7] bg-white text-[#292725] hover:border-[#702C3B] hover:text-[#702C3B]',
+                ]}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          <p id="vp-visible-counter" class="text-[11px] font-medium uppercase tracking-[0.18em] text-[#292725]/70">
+            Showing {Math.min(initialBatchSize, academyVideos.length)} of {academyVideos.length} original videos
+          </p>
         </div>
 
-        <!-- Main Stage -->
-        <div class="mb-14 overflow-hidden rounded-[6px] border border-[#D8B77A]/35 bg-[#1F1D1B]">
-          <div class="relative aspect-[16/9] max-h-[540px] w-full overflow-hidden">
-            <img
-              id="vp-stage-img"
-              src={reels[0].posterSrc}
-              alt={reels[0].alt}
-              loading="eager"
-              class="h-full w-full object-cover object-top opacity-90"
-            />
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#292725]/90 via-[#292725]/20 to-transparent"></div>
-            <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-              <span class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#702C3B]/95 text-[#F5EFE5] shadow-xl ring-2 ring-[#D8B77A]/70">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5 h-5 w-5" aria-hidden="true">
+        <!-- Main On-Page HTML5 Player Stage -->
+        <div
+          id="vp-stage"
+          class="botanical-gold-frame mb-14 overflow-hidden rounded-xl border border-[#D8B77A]/60 bg-[#1F1D1B] text-[#F5EFE5] shadow-lg"
+        >
+          <div class="relative aspect-[16/9] max-h-[560px] w-full overflow-hidden bg-[#141211]">
+            <video
+              id="vp-stage-video"
+              controls
+              playsinline
+              preload="none"
+              aria-label={firstVideo.title}
+              class="h-full w-full bg-black object-contain"
+            >
+              <source id="vp-stage-source" src={firstVideoUrl} type={firstVideo.mimeType} />
+              Your browser does not support HTML5 video playback.
+            </video>
+
+            <!-- Initial Click-to-Play Cover Overlay (prevents downloading video until user clicks Play) -->
+            <button
+              id="vp-stage-overlay"
+              type="button"
+              aria-label={`Play ${firstVideo.title}`}
+              class="group/play absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#1F1D1B]/75 p-6 text-center transition hover:bg-[#1F1D1B]/55"
+            >
+              <img
+                id="vp-stage-poster"
+                src=""
+                alt=""
+                class="pointer-events-none absolute inset-0 hidden h-full w-full object-contain opacity-85"
+              />
+              <span class="relative z-10 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#702C3B] text-[#F5EFE5] shadow-xl ring-2 ring-[#D8B77A] transition duration-300 group-hover/play:scale-105 group-hover/play:bg-[#8B0E18]">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5 h-6 w-6" aria-hidden="true">
                   <path d="M8 5.14v14l11-7-11-7z" />
                 </svg>
               </span>
-              <span id="vp-stage-badge" class="mt-4 rounded-full border border-[#D8B77A]/45 bg-[#292725]/90 px-4 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#D8C4A7]">
-                {reels[0].badgeText}
+              <span
+                id="vp-stage-badge"
+                class="relative z-10 mt-4 rounded-full border border-[#D8B77A]/60 bg-[#1F1D1B]/90 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D8B77A]"
+              >
+                Click to Play · {firstVideo.format} · {firstVideo.durationLabel} · {firstVideo.sizeLabel}
               </span>
-            </div>
+            </button>
           </div>
 
-          <div class="flex flex-col gap-2 border-t border-white/10 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex flex-col gap-3 border-t border-[#D8B77A]/25 bg-[#1F1D1B] p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p id="vp-stage-cat" class="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D8B77A]">
-                {reels[0].badgeText}
+              <p id="vp-stage-meta" class="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D8B77A]">
+                {firstVideo.category} · {firstVideo.format} · {firstVideo.resolution} · {firstVideo.durationLabel}
               </p>
-              <h2 id="vp-stage-title" class="mt-1 font-serif text-3xl font-normal text-white">
-                {reels[0].title}
+              <h2 id="vp-stage-title" class="mt-1 font-serif text-2xl font-normal text-white sm:text-3xl">
+                {firstVideo.title}
               </h2>
             </div>
-            <p id="vp-stage-summary" class="max-w-md text-xs leading-relaxed text-[#D8C4A7]/85">
-              {reels[0].summary}
+            <p id="vp-stage-summary" class="max-w-md text-xs leading-relaxed text-[#D8C4A7]/90">
+              {firstVideo.summary}
             </p>
+          </div>
+
+          <!-- Graceful Browser Codec Compatibility Alert (shown only on playback/format error) -->
+          <div
+            id="vp-stage-error"
+            role="status"
+            class="hidden border-t border-[#D8B77A]/30 bg-[#702C3B]/95 px-6 py-4 text-xs leading-relaxed text-[#F5EFE5]"
+          >
+            This clip is stored as a QuickTime <code class="rounded bg-black/30 px-1.5 py-0.5">.MOV</code> / camera stream that your current browser could not decode natively. Converting <code class="rounded bg-black/30 px-1.5 py-0.5">.MOV</code> clips to standard H.264 + AAC <code class="rounded bg-black/30 px-1.5 py-0.5">.MP4</code> enables universal desktop &amp; mobile playback.
           </div>
         </div>
 
-        <!-- Reel Cards -->
-        <div class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {reels.map((reel) => {
-            const resolvedSrc = reel.posterSrc ?? reel.poster!.src;
+        <!-- Original Video Cards Grid -->
+        <div id="vp-grid" class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {academyVideos.map((video, idx) => {
+            const videoUrl = encodeURI(`/videos/${video.filename}`);
+            const hiddenInitial = idx >= initialBatchSize;
             return (
-              <button
-                type="button"
+              <article
                 data-v-card
-                data-category={reel.category}
-                data-src={resolvedSrc}
-                data-alt={reel.alt}
-                data-badge={reel.badgeText}
-                data-title={reel.title}
-                data-summary={reel.summary}
-                class="group flex flex-col overflow-hidden rounded-[6px] border border-[#D8C4A7]/20 bg-[#1F1D1B] text-left transition hover:border-[#D8B77A]"
+                data-index={idx}
+                data-category={video.category}
+                data-src={videoUrl}
+                data-mime={video.mimeType}
+                data-format={video.format}
+                data-title={video.title}
+                data-summary={video.summary}
+                data-duration={video.durationLabel}
+                data-resolution={video.resolution}
+                data-size={video.sizeLabel}
+                data-orientation={video.orientation}
+                class:list={[
+                  'botanical-gold-frame group flex flex-col overflow-hidden rounded-xl border border-[#D8B77A]/50 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#702C3B] hover:shadow-xl',
+                  hiddenInitial ? 'hidden' : '',
+                ]}
               >
-                <div class="aspect-[16/10] w-full overflow-hidden">
-                  {reel.posterSrc ? (
+                <button
+                  type="button"
+                  data-v-play-trigger
+                  aria-label={`Play ${video.title}`}
+                  class="flex h-full w-full flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#702C3B]"
+                >
+                  <!-- Authentic Frame Thumbnail Container -->
+                  <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#1F1D1B]">
                     <img
-                      src={reel.posterSrc}
-                      alt={reel.alt}
+                      data-v-thumb
+                      alt={`Frame preview from ${video.title}`}
                       loading="lazy"
-                      class="h-full w-full object-cover object-top opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
+                      class="hidden h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
                     />
-                  ) : (
-                    <Image
-                      src={reel.poster!}
-                      alt={reel.alt}
-                      widths={[420, 680]}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 31vw"
-                      loading="lazy"
-                      class="h-full w-full object-cover object-top opacity-85 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
-                    />
-                  )}
-                </div>
-                <div class="flex-1 border-t border-white/10 p-5">
-                  <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D8B77A]">
-                    {reel.badgeText}
-                  </span>
-                  <span class="mt-1.5 block font-serif text-2xl font-normal text-white">
-                    {reel.title}
-                  </span>
-                  <span class="mt-2 block text-xs leading-relaxed text-[#D8C4A7]/80">
-                    {reel.summary}
-                  </span>
-                </div>
-              </button>
+
+                    <!-- Clean fallback surface shown while lazy frame samples or if browser blocks MOV decode -->
+                    <div
+                      data-v-fallback
+                      class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#292725] via-[#3A2329] to-[#1F1D1B] p-4 text-center"
+                    >
+                      <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D8B77A]/85">
+                        {video.format} · {video.resolution}
+                      </span>
+                      <span data-v-thumb-status class="mt-1 text-[11px] text-[#F5EFE5]/65">
+                        Loading frame preview…
+                      </span>
+                    </div>
+
+                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1F1D1B]/80 via-transparent to-transparent"></div>
+
+                    <!-- Play Button -->
+                    <span
+                      aria-hidden="true"
+                      class="absolute inset-0 m-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#702C3B]/95 text-[#F5EFE5] shadow-lg ring-2 ring-[#D8B77A]/85 transition duration-300 group-hover:scale-110 group-hover:bg-[#8B0E18]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5 h-5 w-5">
+                        <path d="M8 5.14v14l11-7-11-7z" />
+                      </svg>
+                    </span>
+
+                    <!-- Top Left Format Badge -->
+                    <span class="absolute left-3 top-3 rounded-full border border-[#D8B77A]/50 bg-[#1F1D1B]/85 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#D8B77A]">
+                      {video.format}
+                    </span>
+
+                    <!-- Bottom Right Duration & Size Pill -->
+                    <span class="absolute bottom-3 right-3 rounded-full bg-[#1F1D1B]/85 px-2.5 py-1 text-[10px] font-medium tracking-wide text-[#F5EFE5]">
+                      {video.durationLabel} · {video.sizeLabel}
+                    </span>
+                  </div>
+
+                  <!-- Card Details -->
+                  <div class="flex flex-1 flex-col justify-between border-t border-[#EAE0D5] bg-white p-5">
+                    <div>
+                      <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8B0E18]">
+                        {video.category} · {video.orientation}
+                      </span>
+                      <h3 class="mt-1.5 font-serif text-xl font-semibold leading-snug text-[#292725] transition-colors group-hover:text-[#8B0E18]">
+                        {video.title}
+                      </h3>
+                      <p class="mt-2 text-xs leading-relaxed text-[#292725]/75">
+                        {video.summary}
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              </article>
             );
           })}
         </div>
-      </div>
-    </section>
 
-    <!-- Our Academy Branches (Campus Locations in Lucknow) -->
-    <section
-      aria-labelledby="branches-heading"
-      class="bg-silk-cream relative overflow-hidden border-t border-[#EAE0D5] py-16 text-[#292725] md:py-24"
-    >
-      <SilkWaveDecor position="bottom-left" variant="subtle" />
-
-      <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
-        <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
-          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#8B0E18]">
-            Campus &amp; Centres · Lucknow
-          </p>
-          <h2
-            id="branches-heading"
-            class="mt-2 font-serif text-3xl font-semibold text-[#8B0E18] sm:text-4xl lg:text-[2.75rem]"
+        <!-- Pagination Button (avoids loading all 24 large files at once) -->
+        <div id="vp-load-more-wrap" class="mt-12 flex justify-center">
+          <button
+            id="vp-load-more"
+            type="button"
+            class="inline-flex items-center gap-2.5 rounded-full border border-[#D8B77A] bg-[#702C3B] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F5EFE5] shadow-sm transition hover:bg-[#8B0E18]"
           >
-            Our Academy Branches
-          </h2>
-          <p class="mt-3 text-sm text-[#292725]/75 sm:text-base">
-            Find your nearest Jawed Habib Academy in Lucknow and visit us today
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3" data-reveal>
-          {academyBranches.map((branch) => (
-            <article class="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#EAE0D5] border-t-4 border-t-[#8B0E18] bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#8B0E18]/45 hover:shadow-xl sm:p-8">
-              <div>
-                <!-- Location Pill Header -->
-                <div class="flex items-center justify-between gap-3">
-                  <span class="inline-flex items-center gap-2 rounded-full border border-[#EAE0D5] bg-[#FAF6F1] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#8B0E18]">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-3.5 w-3.5" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                    </svg>
-                    <span>{branch.area}</span>
-                  </span>
-                </div>
-
-                <!-- Branch Name & Address -->
-                <h3 class="mt-5 font-serif text-2xl font-semibold leading-snug text-[#292725] transition-colors group-hover:text-[#8B0E18]">
-                  {branch.name}
-                </h3>
-                <p class="mt-2.5 text-sm leading-[1.75] text-[#292725]/75">
-                  {branch.address}
-                </p>
-
-                <!-- Warm Ivory Contact Card -->
-                <div class="mt-6 space-y-2.5 rounded-xl border border-[#EFE6DA] bg-[#FAF6F1] p-4 text-sm">
-                  <a
-                    href={`mailto:${branch.email}`}
-                    class="flex items-center gap-3 text-[#292725]/85 transition hover:text-[#8B0E18]"
-                  >
-                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#EAE0D5] bg-white text-[#8B0E18]" aria-hidden="true">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">
-                        <path d="M3 4a2 2 0 00-2 2v1.161l8.441 4.221a1.25 1.25 0 001.118 0L19 7.162V6a2 2 0 00-2-2H3z" />
-                        <path d="M19 8.839l-7.77 3.885a2.75 2.75 0 01-2.46 0L1 8.839V14a2 2 0 002 2h14a2 2 0 002-2V8.839z" />
-                      </svg>
-                    </span>
-                    <span class="truncate">{branch.email}</span>
-                  </a>
-
-                  <a
-                    href={branch.telHref}
-                    class="flex items-center gap-3 text-[#292725]/85 transition hover:text-[#8B0E18]"
-                  >
-                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#EAE0D5] bg-white text-[#8B0E18]" aria-hidden="true">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">
-                        <path fill-rule="evenodd" d="M2 3.5A1.5 1.5 0 013.5 2h1.148a1.5 1.5 0 011.465 1.175l.716 3.223a1.5 1.5 0 01-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 006.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 011.767-1.052l3.223.716A1.5 1.5 0 0118 15.352V16.5a1.5 1.5 0 01-1.5 1.5H15c-1.149 0-2.263-.15-3.326-.43A13.022 13.022 0 012.43 8.326 13.019 13.019 0 012 5V3.5z" clip-rule="evenodd" />
-                      </svg>
-                    </span>
-                    <span>{branch.phone}</span>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Pill Action Button -->
-              <div class="mt-6">
-                <a
-                  href={branch.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex w-full items-center justify-center rounded-full bg-[#8B0E18] px-6 py-3 text-xs font-semibold tracking-wide text-white shadow-sm transition hover:bg-[#6E0912]"
-                >
-                  Get Direction
-                </a>
-              </div>
-            </article>
-          ))}
+            <span>Load More Videos</span>
+            <span id="vp-remaining-badge" class="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px]">
+              +{academyVideos.length - initialBatchSize}
+            </span>
+          </button>
         </div>
       </div>
     </section>
@@ -404,53 +630,302 @@ const academyBranches = [
 </Layout>
 
 <script>
+  const BATCH_SIZE = 6;
   const vFilters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-v-filter]'));
-  const vCards = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-v-card]'));
-  const stageImg = document.getElementById('vp-stage-img') as HTMLImageElement | null;
+  const vCards = Array.from(document.querySelectorAll<HTMLElement>('[data-v-card]'));
+  const loadMoreBtn = document.getElementById('vp-load-more') as HTMLButtonElement | null;
+  const loadMoreWrap = document.getElementById('vp-load-more-wrap');
+  const remainingBadge = document.getElementById('vp-remaining-badge');
+  const visibleCounter = document.getElementById('vp-visible-counter');
+
+  const stageEl = document.getElementById('vp-stage');
+  const stageVideo = document.getElementById('vp-stage-video') as HTMLVideoElement | null;
+  const stageSource = document.getElementById('vp-stage-source') as HTMLSourceElement | null;
+  const stageOverlay = document.getElementById('vp-stage-overlay') as HTMLButtonElement | null;
+  const stagePoster = document.getElementById('vp-stage-poster') as HTMLImageElement | null;
   const stageBadge = document.getElementById('vp-stage-badge');
-  const stageCat = document.getElementById('vp-stage-cat');
+  const stageMeta = document.getElementById('vp-stage-meta');
   const stageTitle = document.getElementById('vp-stage-title');
   const stageSummary = document.getElementById('vp-stage-summary');
+  const stageError = document.getElementById('vp-stage-error');
 
-  const updateStageFromCard = (card: HTMLButtonElement) => {
-    if (!stageImg || !stageCat || !stageTitle || !stageSummary) return;
-    stageImg.src = card.dataset.src ?? stageImg.src;
-    stageImg.alt = card.dataset.alt ?? stageImg.alt;
-    const badge = card.dataset.badge ?? card.dataset.category ?? '';
-    if (stageBadge) stageBadge.textContent = badge;
-    stageCat.textContent = badge;
+  let activeFilter = 'All';
+  let visibleLimit = BATCH_SIZE;
+  let activeCard: HTMLElement | null = vCards[0] ?? null;
+
+  const setCardActiveHighlight = (target: HTMLElement | null) => {
+    vCards.forEach((c) => {
+      const selected = c === target;
+      c.classList.toggle('ring-2', selected);
+      c.classList.toggle('ring-[#702C3B]', selected);
+      c.classList.toggle('border-[#702C3B]', selected);
+    });
+  };
+
+  const applyVisibility = () => {
+    const matching = vCards.filter(
+      (c) => activeFilter === 'All' || c.dataset.category === activeFilter
+    );
+    let shownCount = 0;
+
+    vCards.forEach((card) => {
+      const matches = activeFilter === 'All' || card.dataset.category === activeFilter;
+      if (!matches) {
+        card.classList.add('hidden');
+        return;
+      }
+      if (shownCount < visibleLimit) {
+        card.classList.remove('hidden');
+        shownCount += 1;
+        thumbObserver.observe(card);
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    if (visibleCounter) {
+      visibleCounter.textContent = `Showing ${shownCount} of ${matching.length} original videos`;
+    }
+
+    const remaining = matching.length - shownCount;
+    if (loadMoreWrap && remainingBadge) {
+      if (remaining > 0) {
+        loadMoreWrap.classList.remove('hidden');
+        remainingBadge.textContent = `+${remaining}`;
+      } else {
+        loadMoreWrap.classList.add('hidden');
+      }
+    }
+  };
+
+  const playCardOnStage = (card: HTMLElement, autoplay: boolean) => {
+    if (!stageVideo || !stageMeta || !stageTitle || !stageSummary) return;
+
+    const src = card.dataset.src ?? '';
+    const mime = card.dataset.mime ?? 'video/mp4';
+    const format = card.dataset.format ?? 'MOV';
+    const duration = card.dataset.duration ?? '';
+    const resolution = card.dataset.resolution ?? '';
+    const size = card.dataset.size ?? '';
+    const category = card.dataset.category ?? '';
+
+    activeCard = card;
+    setCardActiveHighlight(card);
+    stageError?.classList.add('hidden');
+
+    stageMeta.textContent = `${category} · ${format} · ${resolution} · ${duration}`;
     stageTitle.textContent = card.dataset.title ?? '';
     stageSummary.textContent = card.dataset.summary ?? '';
+    if (stageBadge) {
+      stageBadge.textContent = `Click to Play · ${format} · ${duration} · ${size}`;
+    }
+
+    const cardThumb = card.querySelector<HTMLImageElement>('[data-v-thumb]');
+    if (stagePoster && cardThumb && cardThumb.src && !cardThumb.classList.contains('hidden')) {
+      stagePoster.src = cardThumb.src;
+      stagePoster.classList.remove('hidden');
+      stageVideo.poster = cardThumb.src;
+    } else if (stagePoster) {
+      stagePoster.classList.add('hidden');
+      stagePoster.removeAttribute('src');
+      stageVideo.removeAttribute('poster');
+    }
+
+    // Stop current stream cleanly so only one video is buffered/playing at a time
+    stageVideo.pause();
+    if (stageSource) {
+      stageSource.src = src;
+      stageSource.type = mime;
+    } else {
+      stageVideo.src = src;
+    }
+    stageVideo.preload = autoplay ? 'auto' : 'none';
+    stageVideo.load();
+
+    if (autoplay) {
+      stageOverlay?.classList.add('hidden');
+      stageVideo.play().catch(() => {
+        // User can use native HTML5 play control if autoplay promise rejects
+      });
+    } else {
+      stageOverlay?.classList.remove('hidden');
+    }
   };
+
+  stageOverlay?.addEventListener('click', () => {
+    if (!stageVideo) return;
+    if (activeCard) {
+      playCardOnStage(activeCard, true);
+    } else {
+      stageOverlay.classList.add('hidden');
+      stageVideo.play().catch(() => {});
+    }
+  });
+
+  stageVideo?.addEventListener('play', () => {
+    stageOverlay?.classList.add('hidden');
+  });
+
+  stageVideo?.addEventListener('error', () => {
+    stageError?.classList.remove('hidden');
+  });
+  stageSource?.addEventListener('error', () => {
+    stageError?.classList.remove('hidden');
+  });
+
+  vCards.forEach((card) => {
+    const trigger = card.querySelector<HTMLButtonElement>('[data-v-play-trigger]');
+    trigger?.addEventListener('click', () => {
+      playCardOnStage(card, true);
+      stageEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
 
   vFilters.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const selected = btn.dataset.vFilter ?? 'All';
+      activeFilter = btn.dataset.vFilter ?? 'All';
+      visibleLimit = BATCH_SIZE;
+
       vFilters.forEach((b) => {
         const active = b === btn;
         b.setAttribute('aria-pressed', String(active));
         b.classList.toggle('bg-[#702C3B]', active);
-        b.classList.toggle('border-[#D8B77A]', active);
+        b.classList.toggle('border-[#702C3B]', active);
         b.classList.toggle('text-[#F5EFE5]', active);
-        b.classList.toggle('border-[#D8C4A7]/30', !active);
-        b.classList.toggle('text-[#D8C4A7]', !active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('border-[#D8C4A7]', !active);
+        b.classList.toggle('text-[#292725]', !active);
       });
 
-      let firstVisible: HTMLButtonElement | undefined;
-      vCards.forEach((card) => {
-        const match = selected === 'All' || card.dataset.category === selected;
-        card.classList.toggle('hidden', !match);
-        if (match && !firstVisible) firstVisible = card;
-      });
-
-      if (firstVisible) updateStageFromCard(firstVisible);
+      applyVisibility();
     });
   });
 
-  vCards.forEach((card) => {
-    card.addEventListener('click', () => {
-      updateStageFromCard(card);
-      window.scrollTo({ top: 180, behavior: 'smooth' });
-    });
+  loadMoreBtn?.addEventListener('click', () => {
+    visibleLimit += BATCH_SIZE;
+    applyVisibility();
   });
+
+  // Sequential real-frame thumbnail sampler: loads only 1 metadata frame at a time for visible cards
+  const thumbQueue: HTMLElement[] = [];
+  let isSampling = false;
+
+  const sampleNextThumbnail = () => {
+    if (isSampling || thumbQueue.length === 0) return;
+    const card = thumbQueue.shift()!;
+    if (card.dataset.thumbDone === '1' || card.classList.contains('hidden')) {
+      sampleNextThumbnail();
+      return;
+    }
+
+    const src = card.dataset.src ?? '';
+    const imgEl = card.querySelector<HTMLImageElement>('[data-v-thumb]');
+    const fallbackEl = card.querySelector<HTMLElement>('[data-v-fallback]');
+    const statusEl = card.querySelector<HTMLElement>('[data-v-thumb-status]');
+    if (!src || !imgEl) {
+      sampleNextThumbnail();
+      return;
+    }
+
+    isSampling = true;
+    const probe = document.createElement('video');
+    probe.muted = true;
+    probe.playsInline = true;
+    probe.preload = 'metadata';
+
+    let settled = false;
+    const cleanup = () => {
+      clearTimeout(timer);
+      probe.onloadeddata = null;
+      probe.onseeked = null;
+      probe.onerror = null;
+      probe.pause();
+      probe.removeAttribute('src');
+      probe.load();
+      card.dataset.thumbDone = '1';
+      isSampling = false;
+      setTimeout(sampleNextThumbnail, 60);
+    };
+
+    const failCard = (msg: string) => {
+      if (settled) return;
+      settled = true;
+      if (statusEl) statusEl.textContent = msg;
+      cleanup();
+    };
+
+    const timer = window.setTimeout(() => {
+      failCard('Click Play to stream clip');
+    }, 10000);
+
+    probe.onerror = () => {
+      failCard('MOV preview requires browser codec support');
+    };
+
+    probe.onloadeddata = () => {
+      try {
+        const dur = probe.duration;
+        const targetTime = isFinite(dur) && dur > 0.6 ? Math.min(1.0, dur * 0.2) : 0.1;
+        probe.currentTime = targetTime;
+      } catch {
+        drawFrame();
+      }
+    };
+
+    const drawFrame = () => {
+      if (settled) return;
+      try {
+        const vw = probe.videoWidth;
+        const vh = probe.videoHeight;
+        if (!vw || !vh) {
+          failCard('Click Play to stream clip');
+          return;
+        }
+        settled = true;
+        const targetW = 640;
+        const targetH = Math.round((targetW * vh) / vw);
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+        ctx?.drawImage(probe, 0, 0, targetW, targetH);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+        imgEl.src = dataUrl;
+        imgEl.classList.remove('hidden');
+        fallbackEl?.classList.add('hidden');
+
+        if (card === activeCard && stagePoster && stageVideo && stageVideo.paused) {
+          stagePoster.src = dataUrl;
+          stagePoster.classList.remove('hidden');
+          stageVideo.poster = dataUrl;
+        }
+        cleanup();
+      } catch {
+        failCard('Click Play to stream clip');
+      }
+    };
+
+    probe.onseeked = drawFrame;
+    probe.src = src;
+  };
+
+  const thumbObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const card = entry.target as HTMLElement;
+        if (entry.isIntersecting && card.dataset.thumbDone !== '1' && !thumbQueue.includes(card)) {
+          thumbObserver.unobserve(card);
+          thumbQueue.push(card);
+          sampleNextThumbnail();
+        }
+      });
+    },
+    { rootMargin: '120px' }
+  );
+
+  if (activeCard) {
+    setCardActiveHighlight(activeCard);
+  }
+  applyVisibility();
 </script>

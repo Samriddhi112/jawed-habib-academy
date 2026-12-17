@@ -1,9 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import indianBridal from '../assets/placeholders/indian-bridal-showcase.jpg';
+import BotanicalGoldDecor from './BotanicalGoldDecor.astro';
+import trackBridalCrimson from '../assets/gallery/track-bridal-crimson.jpg';
 import makeupLook from '../assets/placeholders/course-makeup.jpg';
 import hairEditorial from '../assets/hero-editorial.jpg';
-import editorialBridal from '../assets/placeholders/editorial-bridal.jpg';
+import bridalRedLehenga from '../assets/gallery/bridal-red-lehenga.jpg';
 
 const showcaseLooks = [
   {
@@ -12,8 +13,8 @@ const showcaseLooks = [
     title: 'Contemporary Indian Bridal Makeup',
     detail:
       'Luminous skin preparation, undertone-matched coverage, sculpted bronze & kohl eyes, and rich maroon or rose lip finishes crafted for modern Indian ceremonies.',
-    image: indianBridal,
-    alt: 'Temporary placeholder portrait of contemporary Indian bridal makeup in deep maroon organza',
+    image: trackBridalCrimson,
+    alt: 'Jawed Habib Academy Lucknow classic red bridal makeup look with maang tikka, kundan necklace, and embroidered lehenga',
   },
   {
     id: 'contemporary-makeup',
@@ -39,17 +40,18 @@ const showcaseLooks = [
     title: 'Beauty & Fashion Lookbook Craft',
     detail:
       'Training the artistic eye to coordinate skin texture, eye structure, hair silhouette, and studio lighting into one cohesive portrait.',
-    image: editorialBridal,
-    alt: 'Temporary placeholder portrait of Indian bridal hair bun and soft rose-gold editorial styling',
+    image: bridalRedLehenga,
+    alt: 'Jawed Habib Academy Lucknow crimson bridal editorial look with maang tikka, gold nath, and traditional bangles',
   },
 ];
 ---
 
 <section
   aria-labelledby="bridal-showcase-heading"
-  class="border-t border-[#EAE0D5] bg-[#FAF6F1] py-16 text-[#292725] md:py-24"
+  class="bg-silk-ivory relative overflow-hidden border-t border-[#D8B77A]/35 py-16 text-[#292725] md:py-24"
 >
-  <div class="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+  <BotanicalGoldDecor placement="section" density="subtle" />
+  <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
     <div class="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
       <div>
         <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#8B0E18]">
@@ -71,6 +73,9 @@ const showcaseLooks = [
             role="tab"
             aria-selected={idx === 0 ? 'true' : 'false'}
             data-showcase-tab={look.id}
+            data-img-src={look.image.src}
+            data-img-alt={look.alt}
+            data-img-label={look.label}
             class:list={[
               'rounded-full border px-4 py-2 text-xs font-semibold transition',
               idx === 0
@@ -137,14 +142,15 @@ const showcaseLooks = [
                 id="showcase-main-img"
                 src={showcaseLooks[0].image}
                 alt={showcaseLooks[0].alt}
-                widths={[500, 800]}
+                widths={[560, 960]}
+                quality={92}
                 sizes="(max-width: 1024px) 60vw, 30vw"
                 loading="lazy"
                 class="h-full w-full object-cover object-top"
               />
             </div>
             <figcaption id="showcase-main-caption" class="bg-white px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] text-[#292725]/65">
-              {showcaseLooks[0].label} · Placeholder Visual
+              {showcaseLooks[0].label} · Academy Bridal Portfolio
             </figcaption>
           </figure>
 
@@ -162,7 +168,8 @@ const showcaseLooks = [
                   <Image
                     src={thumb.image}
                     alt={thumb.alt}
-                    widths={[340, 540]}
+                    widths={[380, 640]}
+                    quality={90}
                     sizes="(max-width: 1024px) 38vw, 20vw"
                     loading="lazy"
                     class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
@@ -203,30 +210,29 @@ const showcaseLooks = [
     });
   };
 
+  const updateMainShowcaseImage = (src?: string, alt?: string, label?: string) => {
+    if (!scMainImg || !scMainCaption || !src) return;
+    scMainImg.removeAttribute('srcset');
+    scMainImg.src = src;
+    if (alt) scMainImg.alt = alt;
+    if (label) scMainCaption.textContent = `${label} · Academy Bridal Portfolio`;
+  };
+
   scTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const id = tab.dataset.showcaseTab;
       if (!id) return;
       activateShowcase(id);
-      const thumb = scThumbs.find((th) => th.dataset.showcaseThumb === id);
-      if (thumb && scMainImg && scMainCaption) {
-        scMainImg.src = thumb.dataset.imgSrc ?? scMainImg.src;
-        scMainImg.alt = thumb.dataset.imgAlt ?? scMainImg.alt;
-        scMainCaption.textContent = `${thumb.dataset.imgLabel ?? ''} · Placeholder Visual`;
-      }
+      updateMainShowcaseImage(tab.dataset.imgSrc, tab.dataset.imgAlt, tab.dataset.imgLabel);
     });
   });
 
   scThumbs.forEach((thumb) => {
     thumb.addEventListener('click', () => {
-      const id = thumb.dataset.showcaseThumb;
+      const id = thumb.dataset.showcaseTab;
       if (!id) return;
       activateShowcase(id);
-      if (scMainImg && scMainCaption) {
-        scMainImg.src = thumb.dataset.imgSrc ?? scMainImg.src;
-        scMainImg.alt = thumb.dataset.imgAlt ?? scMainImg.alt;
-        scMainCaption.textContent = `${thumb.dataset.imgLabel ?? ''} · Placeholder Visual`;
-      }
+      updateMainShowcaseImage(thumb.dataset.imgSrc, thumb.dataset.imgAlt, thumb.dataset.imgLabel);
     });
   });
 </script>

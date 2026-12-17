@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets';
+import SilkWaveDecor from './SilkWaveDecor.astro';
+import BotanicalGoldDecor from './BotanicalGoldDecor.astro';
 import heroLightIndian from '../assets/placeholders/hero-light-indian.jpg';
 import trainingFloor from '../assets/placeholders/hair-makeup-training.jpg';
 import indoWesternHero from '../assets/placeholders/indo-western-hero.jpg';
@@ -73,9 +75,11 @@ const featureHighlights = [
 ];
 ---
 
-<section aria-label="Jawed Habib Academy featured hero" class="relative bg-[#F7F1E9] pb-10">
+<section aria-label="Jawed Habib Academy featured hero" class="bg-silk-cream relative pb-10">
   <!-- Full-Width Bright Warm Cream Hero Banner -->
   <div id="hero-slider" class="relative min-h-[540px] overflow-hidden sm:min-h-[600px] lg:min-h-[640px]">
+    <BotanicalGoldDecor placement="hero" density="subtle" />
+    <SilkWaveDecor position="top-right" variant="subtle" />
     {slides.map((slide, idx) => (
       <div
         data-hero-slide={idx}
@@ -148,7 +152,7 @@ const featureHighlights = [
 
   <!-- Overlapping 4-Item White Highlight Strip -->
   <div class="relative z-20 mx-auto -mt-12 max-w-[1260px] px-4 sm:px-8">
-    <div class="grid grid-cols-1 divide-y divide-[#EFE6DA] rounded-2xl border border-[#EAE0D5] bg-white shadow-[0_14px_40px_-14px_rgba(41,39,37,0.12)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+    <div class="botanical-gold-frame grid grid-cols-1 divide-y divide-[#D8B77A]/25 rounded-2xl border border-[#D8B77A]/45 bg-white shadow-[0_14px_40px_-14px_rgba(41,39,37,0.12)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
       {featureHighlights.map((item) => (
         <div class="flex items-center gap-4 px-6 py-5">
           <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#F7F1E9] text-[#8B0E18]">

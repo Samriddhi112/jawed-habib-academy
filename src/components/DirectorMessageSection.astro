@@ -1,19 +1,25 @@
+---
+import BotanicalGoldDecor from './BotanicalGoldDecor.astro';
+---
+
 <section
   aria-labelledby="director-message-heading"
-  class="bg-silk-ivory py-16 text-[#292725] md:py-24"
+  class="bg-silk-ivory relative overflow-hidden border-t border-[#D8B77A]/30 py-16 text-[#292725] md:py-24"
 >
-  <div class="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+  <BotanicalGoldDecor placement="section" density="subtle" />
+  <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
     <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
       <!-- Left Column: Director Original Photograph -->
       <div class="mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none" data-reveal>
-        <div class="rounded-xl border border-[#8B0E18]/35 bg-white p-3 shadow-sm sm:p-4">
+        <div class="botanical-gold-frame relative overflow-hidden rounded-xl border border-[#D8B77A]/55 bg-white p-3 shadow-sm sm:p-4">
+          <BotanicalGoldDecor placement="card" />
           <img
-            src="/images/academy/director.jpg"
-            alt="Uttendra Mishra, Founder, Jawed Habib Academy"
-            width="1024"
-            height="682"
+            src="/images/academy/director-portrait.jpg"
+            alt="Jitendra Mishra, Founder, Jawed Habib Academy, Gomti Nagar"
+            width="934"
+            height="1024"
             loading="lazy"
-            class="block h-auto w-full rounded-lg"
+            class="relative z-10 block h-auto w-full rounded-lg"
           />
         </div>
       </div>
@@ -45,10 +51,10 @@
 
         <div class="mt-5 border-l-2 border-[#8B0E18] pl-4">
           <p class="text-sm font-semibold uppercase tracking-[0.12em] text-[#292725] sm:text-base">
-            Uttendra Mishra
+            Jitendra Mishra
           </p>
           <p class="mt-0.5 text-xs font-medium uppercase tracking-[0.14em] text-[#292725]/70">
-            Founder, Jawed Habib Academy
+            Founder, Jawed Habib Academy, Gomti Nagar
           </p>
         </div>
       </div>

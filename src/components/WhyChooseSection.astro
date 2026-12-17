@@ -1,4 +1,6 @@
 ---
+import BotanicalGoldDecor from './BotanicalGoldDecor.astro';
+
 const reasons = [
   {
     index: '01',
@@ -29,9 +31,10 @@ const reasons = [
 
 <section
   aria-labelledby="why-choose-heading"
-  class="border-t border-[#EAE0D5] bg-[#FAF6F1] py-16 text-[#292725] md:py-24"
+  class="bg-silk-ivory relative overflow-hidden border-t border-[#D8B77A]/35 py-16 text-[#292725] md:py-24"
 >
-  <div class="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+  <BotanicalGoldDecor placement="section" density="subtle" />
+  <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
     <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
       <div class="lg:col-span-5" data-reveal>
         <div class="rounded-2xl bg-[#8B0E18] p-8 text-white shadow-lg sm:p-10">
@@ -60,7 +63,7 @@ const reasons = [
 
       <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7" data-reveal>
         {reasons.map((item) => (
-          <article class="rounded-xl border border-[#EAE0D5] bg-white p-6 shadow-xs transition hover:border-[#8B0E18]/50">
+          <article class="botanical-gold-frame rounded-xl border border-[#D8B77A]/45 bg-white p-6 shadow-xs transition hover:border-[#8B0E18]/50">
             <span class="font-serif text-2xl font-bold text-[#8B0E18]">
               {item.index}
             </span>

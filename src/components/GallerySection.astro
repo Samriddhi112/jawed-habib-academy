@@ -1,42 +1,48 @@
 ---
 import { Image } from 'astro:assets';
 import SilkWaveDecor from './SilkWaveDecor.astro';
-import editorialBridal from '../assets/placeholders/editorial-bridal.jpg';
-import hairEditorial from '../assets/hero-editorial.jpg';
-import makeupLook from '../assets/placeholders/course-makeup.jpg';
-import indianBridal from '../assets/placeholders/indian-bridal-showcase.jpg';
-import hairColorWaves from '../assets/placeholders/hair-color-waves.jpg';
+import BotanicalGoldDecor from './BotanicalGoldDecor.astro';
+import studentGroupShowcase from '../assets/gallery/student-group-showcase.jpg';
+import bridalRedLehenga from '../assets/gallery/bridal-red-lehenga.jpg';
+import partySilverTiara from '../assets/gallery/party-silver-tiara.jpg';
+import bridalKundanCloseup from '../assets/gallery/bridal-kundan-closeup.jpg';
+import bridalPeacockRed from '../assets/gallery/bridal-peacock-red.jpg';
 
 const galleryItems = [
   {
-    title: 'Floral Bridal Updo',
-    category: 'Bridal Hair · Placeholder',
-    image: editorialBridal,
-    alt: 'Temporary editorial placeholder of Indian bridal bun with floral pearl styling',
+    title: 'Academy Batch & Bridal Showcase',
+    category: 'Academy Studio · Gomti Nagar',
+    image: studentGroupShowcase,
+    alt: 'Students, bridal models, faculty, and director Jitendra Mishra at Jawed Habib Academy, Gomti Nagar, Lucknow',
+    objectPosition: 'object-center',
   },
   {
-    title: 'Sculpted Studio Waves',
-    category: 'Hair Styling · Placeholder',
-    image: hairEditorial,
-    alt: 'Temporary editorial placeholder portrait featuring sculpted glossy hair',
+    title: 'Crimson Bridal Lehenga & Nath Look',
+    category: 'Bridal Makeup · Lucknow',
+    image: bridalRedLehenga,
+    alt: 'Jawed Habib Academy Lucknow student bridal portfolio featuring crimson lehenga, maang tikka, gold nath, and traditional bangles',
+    objectPosition: 'object-top',
   },
   {
-    title: 'Contemporary Bridal Look',
-    category: 'Bridal Makeup · Placeholder',
-    image: indianBridal,
-    alt: 'Temporary editorial placeholder of contemporary Indian bridal beauty in deep maroon',
+    title: 'Silver Tiara & Smoky Shimmer Glam',
+    category: 'Reception & Party Makeup',
+    image: partySilverTiara,
+    alt: 'Jawed Habib Academy Lucknow reception makeup look with silver floral tiara, smoky shimmer eyes, and statement choker',
+    objectPosition: 'object-top',
   },
   {
-    title: 'Luminous Berry Glam',
-    category: 'Makeup Artistry · Placeholder',
-    image: makeupLook,
-    alt: 'Temporary editorial placeholder highlighting studio makeup artistry',
+    title: 'Kundan Matha Patti Bridal Portrait',
+    category: 'Bridal Artistry · Lucknow',
+    image: bridalKundanCloseup,
+    alt: 'Jawed Habib Academy Lucknow close-up bridal makeup featuring bronze shimmer eyes, kundan matha patti, and gold nath',
+    objectPosition: 'object-top',
   },
   {
-    title: 'Chestnut Hair Color',
-    category: 'Hair Colour · Placeholder',
-    image: hairColorWaves,
-    alt: 'Temporary editorial placeholder showing glossy layered chestnut hair waves',
+    title: 'Royal Red Bridal & Festive Artistry',
+    category: 'Signature Bridal Look',
+    image: bridalPeacockRed,
+    alt: 'Jawed Habib Academy Lucknow signature red bridal makeup with kundan jewellery and peacock feather styling',
+    objectPosition: 'object-top',
   },
 ];
 ---
@@ -45,6 +51,7 @@ const galleryItems = [
   aria-labelledby="gallery-heading"
   class="bg-silk-cream relative overflow-hidden py-16 text-[#292725] md:py-24"
 >
+  <BotanicalGoldDecor placement="section" density="subtle" />
   <SilkWaveDecor position="bottom-left" variant="subtle" />
   <div class="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
     <!-- Centered Header Matching Reference -->
@@ -56,14 +63,14 @@ const galleryItems = [
         Student Work Gallery
       </h2>
       <p class="mt-2.5 text-xs text-[#292725]/65">
-        Temporary editorial placeholders shown until original student portfolio photos are provided.
+        Original student portfolio looks and academy highlights from Jawed Habib Academy, Lucknow.
       </p>
     </div>
 
     <!-- 5-Column Rounded Portrait Gallery Strip -->
     <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5" data-reveal>
       {galleryItems.map((item) => (
-        <figure class="group overflow-hidden rounded-xl border border-[#EAE0D5] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+        <figure class="botanical-gold-frame group overflow-hidden rounded-xl border border-[#D8B77A]/45 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#D8B77A] hover:shadow-lg">
           <button
             type="button"
             data-lightbox-trigger
@@ -77,10 +84,14 @@ const galleryItems = [
               <Image
                 src={item.image}
                 alt={item.alt}
-                widths={[360, 580]}
+                widths={[480, 800]}
+                quality={90}
                 sizes="(max-width: 640px) 48vw, (max-width: 1024px) 32vw, 19vw"
                 loading="lazy"
-                class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                class:list={[
+                  'h-full w-full object-cover transition-transform duration-700 group-hover:scale-105',
+                  item.objectPosition,
+                ]}
               />
             </div>
           </button>

@@ -1,5 +1,6 @@
 ---
 import SilkWaveDecor from './SilkWaveDecor.astro';
+import BotanicalGoldDecor from './BotanicalGoldDecor.astro';
 
 interface BreadcrumbItem {
   label: string;
@@ -7,17 +8,18 @@ interface BreadcrumbItem {
 }
 
 interface Props {
-  eyebrow: string;
+  eyebrow?: string;
   titlePrefix: string;
   titleAccent: string;
   subtitle: string;
   breadcrumbs?: BreadcrumbItem[];
 }
 
-const { eyebrow, titlePrefix, titleAccent, subtitle, breadcrumbs } = Astro.props;
+const { titlePrefix, titleAccent, subtitle, breadcrumbs } = Astro.props;
 ---
 
-<section class="bg-silk-cream relative overflow-hidden border-b border-[#EAE0D5] pb-16 pt-12 text-[#292725] md:pb-20 md:pt-16">
+<section class="bg-silk-cream relative overflow-hidden border-b border-[#D8B77A]/40 pb-16 pt-12 text-[#292725] md:pb-20 md:pt-16">
+  <BotanicalGoldDecor placement="hero" />
   <SilkWaveDecor position="top-right" />
 
   <div class="relative z-10 mx-auto max-w-[1500px] px-6 sm:px-10 md:px-12">
@@ -40,12 +42,7 @@ const { eyebrow, titlePrefix, titleAccent, subtitle, breadcrumbs } = Astro.props
 
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-3 rounded-full border border-[#EAE0D5] bg-white px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8B0E18]">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#8B0E18]" aria-hidden="true"></span>
-          <span>{eyebrow}</span>
-        </div>
-
-        <h1 class="mt-5 font-serif text-5xl font-normal leading-[0.98] text-[#292725] sm:text-6xl lg:text-[4.35rem]">
+        <h1 class="font-serif text-5xl font-normal leading-[0.98] text-[#292725] sm:text-6xl lg:text-[4.35rem]">
           {titlePrefix} <span class="italic text-[#8B0E18]">{titleAccent}</span>
         </h1>
       </div>
